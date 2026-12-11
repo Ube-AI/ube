@@ -1,13 +1,14 @@
 ---
 // =====================================================================
-//  LegalSidebar — shared sidebar nav for /terms-of-service/ and /privacy-policy/
+//  LegalSidebar: shared sidebar nav for /terms-of-service/, /privacy-policy/
+//  and /bot/
 // =====================================================================
-// Both legal pages render an identical sidebar with two links and an
-// `active` highlight for the current page. The `active` prop picks which
-// link gets the highlight; everything else (markup, styles in styles.css)
-// stays as it was.
+// Each of these pages renders an identical sidebar with the same links
+// and an `active` highlight for the current page. The
+// `active` prop picks which link gets the highlight; everything else
+// (markup, styles in styles.css) stays as it was.
 export interface Props {
-  active: "terms" | "privacy"
+  active: "terms" | "privacy" | "bot"
 }
 
 const { active } = Astro.props
@@ -26,6 +27,9 @@ const { active } = Astro.props
       class:list={[{ active: active === "privacy" }]}
     >
       Privacy Policy
+    </a>
+    <a href="/bot/" class:list={[{ active: active === "bot" }]}>
+      UbeBot
     </a>
   </nav>
 </aside>

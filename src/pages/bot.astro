@@ -1,0 +1,159 @@
+---
+// =====================================================================
+//  UbeBot page (/bot)
+// =====================================================================
+// Public documentation for UbeBot, Ube's web crawler. Its user agent links
+// here (`+https://ube.dev/bot`), and Cloudflare's verified bots reviewers
+// read it, so every statement must match how the crawler actually
+// behaves. It says only what a site owner needs to identify, block, slow
+// or verify UbeBot, and as little as possible about how Ube works. Reuses
+// the legal pages' layout, sidebar, and prose styles.
+import LegalSidebar from "@/components/sections/LegalSidebar.astro"
+import { CONTACT_EMAIL } from "@/constants"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import {
+  buildBreadcrumbSchema,
+  buildJsonLdGraph,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebsiteSchema,
+} from "@/lib/schema"
+
+const pageUrl = new URL("/bot/", Astro.site).href
+const siteUrl = new URL("/", Astro.site).href
+const dateModified = "2026-12-11"
+const title = "UbeBot: Ube's web crawler"
+const description =
+  "UbeBot is the web crawler run by Ube, Inc. How to identify it, block or slow it with robots.txt, and verify its requests."
+const keyDirectoryUrl =
+  "https://api.app.ube.dev/.well-known/http-message-signatures-directory"
+const jsonLd = buildJsonLdGraph([
+  buildOrganizationSchema(Astro.site),
+  buildWebsiteSchema(Astro.site),
+  buildWebPageSchema(Astro.site, {
+    pageUrl,
+    title,
+    description,
+    dateModified,
+  }),
+  buildBreadcrumbSchema(pageUrl, [
+    { name: "Ube", url: siteUrl },
+    { name: "UbeBot", url: pageUrl },
+  ]),
+])
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={jsonLd}
+>
+  <main class="legal-page">
+    <div class="container legal-layout">
+      <LegalSidebar active="bot" />
+
+      <article class="legal-content">
+        <h1>UbeBot</h1>
+        <p class="legal-meta">Last updated December 11, 2026</p>
+
+        <p>
+          UbeBot is the web crawler run by Ube, Inc. It reads public web pages,
+          such as app store listings and websites, on behalf of Ube's
+          customers. Ube does not use what UbeBot reads to train AI models.
+        </p>
+
+        <p>
+          This page explains how to identify UbeBot, how to block it or slow it
+          down, and how to verify its requests.
+        </p>
+
+        <h2 id="user-agent">User agent</h2>
+
+        <p>UbeBot identifies itself with this user agent:</p>
+
+        <pre><code>Mozilla/5.0 (compatible; UbeBot/1.0; +https://ube.dev/bot)</code></pre>
+
+        <p>Its product token in robots.txt is <code>UbeBot</code>.</p>
+
+        <h2 id="robots-txt">How UbeBot follows robots.txt</h2>
+
+        <p>
+          UbeBot obeys robots.txt, as defined in RFC 9309. It follows the
+          <code>UbeBot</code> group in your robots.txt. If there is none, it
+          follows the <code>*</code> group. It honors <code>Crawl-delay</code>.
+        </p>
+
+        <p>
+          UbeBot does not apply robots.txt to media files and redirect links
+          that a platform's API gave us, or to documented public APIs.
+        </p>
+
+        <h2 id="request-rate">Request rate</h2>
+
+        <p>
+          UbeBot limits its request rate for each site, and slows down further
+          when your <code>Crawl-delay</code> asks it to. On a 429 or 503
+          response, it backs off and honors <code>Retry-After</code>.
+        </p>
+
+        <h2 id="block">How to block or slow down UbeBot</h2>
+
+        <p>To block UbeBot from your whole site, add this to your robots.txt:</p>
+
+        <pre><code>User-agent: UbeBot
+Disallow: /</code></pre>
+
+        <p>
+          To slow UbeBot down, add a <code>Crawl-delay</code> in seconds. This
+          example asks UbeBot to wait 10 seconds between requests:
+        </p>
+
+        <pre><code>User-agent: UbeBot
+Crawl-delay: 10</code></pre>
+
+        <p>
+          When your robots.txt has a <code>UbeBot</code> group, UbeBot follows
+          only that group and ignores the <code>*</code> group. Copy into it any
+          rules from your <code>*</code> group that should still apply to
+          UbeBot.
+        </p>
+
+        <p>
+          UbeBot re-reads robots.txt regularly, so changes take effect within a
+          few minutes.
+        </p>
+
+        <h2 id="verify">How to verify a request is from UbeBot</h2>
+
+        <p>
+          Every UbeBot request is signed with Web Bot Auth, which uses HTTP
+          Message Signatures (RFC 9421). Each request carries this header,
+          which names the key directory:
+        </p>
+
+        <pre><code>Signature-Agent: "https://api.app.ube.dev"</code></pre>
+
+        <p>
+          The public keys are at{" "}
+          <a href={keyDirectoryUrl}>{keyDirectoryUrl}</a>. Check a request's
+          signature against these keys to confirm it came from UbeBot.
+        </p>
+
+        <p>
+          We do not publish a list of IP addresses. Verify UbeBot by its
+          signature, not by IP address.
+        </p>
+
+        <p>UbeBot is being registered with Cloudflare's verified bots program.</p>
+
+        <h2 id="contact">Contact</h2>
+
+        <p>
+          If you have a question about UbeBot, or it causes a problem on your
+          site, email us at{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+</BaseLayout>
