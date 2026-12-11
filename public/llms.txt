@@ -39,6 +39,7 @@
 - [About](https://ube.dev/about/): Ube's mission and its two co-founders.
 - [Terms of Service](https://ube.dev/terms-of-service/)
 - [Privacy Policy](https://ube.dev/privacy-policy/)
+- [UbeBot](https://ube.dev/bot/): Ube's web crawler, what it reads, how it follows robots.txt, and how to block it or verify its requests.
 
 ## Contact
 

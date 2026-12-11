@@ -14,7 +14,8 @@
        (`.modal-backdrop`, `.modal-panel`, `.modal-close`)
      - shared mockup chrome (`.mockup-chrome`, `.mockup-header`)
        used by every product mockup
-     - the legal-page prose typography system used by both legal pages */
+     - the legal-page prose typography system used by the legal pages and
+       /bot */
 
 :root {
   /* Surfaces */
@@ -1098,8 +1099,8 @@ dialog.modal-backdrop::backdrop {
 }
 
 /* =====================================================================
-   Legal pages (/terms-of-service, /privacy-policy) — prose typography
-   system shared by both pages. The sticky sidebar lives in
+   Legal pages (/terms-of-service, /privacy-policy, /bot): prose typography
+   system shared by these pages. The sticky sidebar lives in
    LegalSidebar.astro (scoped); this file owns the page wrapper, the
    two-column layout, and the article prose styles.
    ===================================================================== */
@@ -1136,6 +1137,7 @@ dialog.modal-backdrop::backdrop {
   color: var(--body);
   font-size: 16px;
   line-height: 1.7;
+  overflow-wrap: break-word;
 }
 .legal-content h1 {
   font-size: 44px;
@@ -1189,13 +1191,38 @@ dialog.modal-backdrop::backdrop {
   color: var(--ink);
   text-decoration-color: var(--body);
 }
-.legal-content ul {
+.legal-content ul,
+.legal-content ol {
   margin: 0 0 20px 0;
   padding-left: 24px;
 }
-.legal-content ul li {
+.legal-content li {
   margin-bottom: 10px;
 }
-.legal-content ul li::marker {
+.legal-content li::marker {
   color: var(--muted);
+}
+.legal-content code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--ink);
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.legal-content pre {
+  margin: 0 0 20px 0;
+  padding: 14px 18px;
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+.legal-content pre code {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
