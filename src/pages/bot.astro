@@ -5,7 +5,9 @@
 // Public documentation for UbeBot, Ube's web crawler. Its user agent links
 // here (`+https://ube.dev/bot`), and Cloudflare's verified bots reviewers
 // read it, so every statement must match how the crawler actually
-// behaves. Reuses the legal pages' layout, sidebar, and prose styles.
+// behaves. It says only what a site owner needs to identify, block, slow
+// or verify UbeBot, and as little as possible about how Ube works. Reuses
+// the legal pages' layout, sidebar, and prose styles.
 import LegalSidebar from "@/components/sections/LegalSidebar.astro"
 import { CONTACT_EMAIL } from "@/constants"
 import BaseLayout from "@/layouts/BaseLayout.astro"
@@ -22,7 +24,7 @@ const siteUrl = new URL("/", Astro.site).href
 const dateModified = "2026-12-11"
 const title = "UbeBot: Ube's web crawler"
 const description =
-  "UbeBot is the web crawler run by Ube, Inc. What it reads, how it follows robots.txt, how to block or slow it down, and how to verify its requests."
+  "UbeBot is the web crawler run by Ube, Inc. How to identify it, block or slow it with robots.txt, and verify its requests."
 const keyDirectoryUrl =
   "https://api.app.ube.dev/.well-known/http-message-signatures-directory"
 const jsonLd = buildJsonLdGraph([
@@ -55,15 +57,14 @@ const jsonLd = buildJsonLdGraph([
         <p class="legal-meta">Last updated December 11, 2026</p>
 
         <p>
-          UbeBot is the web crawler run by Ube, Inc. Ube helps app makers run
-          their user acquisition. UbeBot reads public web pages so Ube
-          customers can see their own and competing apps, websites and ads.
+          UbeBot is the web crawler run by Ube, Inc. It reads public web pages,
+          such as app store listings and websites, on behalf of Ube's
+          customers. Ube does not use what UbeBot reads to train AI models.
         </p>
 
         <p>
-          This page explains what UbeBot reads, how it follows robots.txt, how
-          to block it or slow it down, and how to check that a request really
-          comes from UbeBot.
+          This page explains how to identify UbeBot, how to block it or slow it
+          down, and how to verify its requests.
         </p>
 
         <h2 id="user-agent">User agent</h2>
@@ -74,101 +75,25 @@ const jsonLd = buildJsonLdGraph([
 
         <p>Its product token in robots.txt is <code>UbeBot</code>.</p>
 
-        <h2 id="what-it-reads">What UbeBot reads</h2>
-
-        <ul>
-          <li>
-            App store listing pages on the App Store, Google Play and the
-            Chrome Web Store.
-          </li>
-          <li>Product websites, and their icons.</li>
-          <li>Landing pages that public ads link to.</li>
-          <li>The image and video files of public ads and app store listings.</li>
-        </ul>
-
-        <h2 id="what-it-does-not-do">What UbeBot does not do</h2>
-
-        <p>
-          UbeBot is not a general web crawler, and it does not crawl whole
-          sites. It reads only:
-        </p>
-
-        <ul>
-          <li>Pages a customer names.</li>
-          <li>Pages a public ad or app store listing links to.</li>
-          <li>App store links found on a product's website.</li>
-        </ul>
-
-        <h2 id="when">When UbeBot visits</h2>
-
-        <p>
-          UbeBot visits when a customer adds or updates an app or a
-          competitor, and in scheduled scans. Scheduled scans run at most once
-          a day for each item.
-        </p>
-
         <h2 id="robots-txt">How UbeBot follows robots.txt</h2>
 
         <p>
-          UbeBot obeys robots.txt, as defined in RFC 9309, for every page it
-          reads. The three exceptions are listed below.
+          UbeBot obeys robots.txt, as defined in RFC 9309. It follows the
+          <code>UbeBot</code> group in your robots.txt. If there is none, it
+          follows the <code>*</code> group. It honors <code>Crawl-delay</code>.
         </p>
 
-        <ul>
-          <li>
-            It follows the <code>UbeBot</code> group in your robots.txt. If
-            there is none, it follows the <code>*</code> group.
-          </li>
-          <li>It honors <code>Crawl-delay</code>.</li>
-          <li>
-            It reads a site's robots.txt again at most 5 minutes after its last
-            read.
-          </li>
-          <li>
-            If robots.txt answers with a 4xx status, everything on the site is
-            allowed.
-          </li>
-          <li>
-            If robots.txt answers with a 5xx status, or cannot be reached,
-            UbeBot reads nothing on that site.
-          </li>
-        </ul>
-
-        <h3>Exceptions</h3>
-
-        <p>UbeBot does not apply robots.txt in these three cases:</p>
-
-        <ol>
-          <li>
-            Image and video files whose addresses an ad library or an app store
-            API gave us.
-          </li>
-          <li>Apple's documented iTunes Search API.</li>
-          <li>
-            Following an ad's click-through link to find which app the ad
-            promotes. Here UbeBot reads only the redirect responses, not page
-            content.
-          </li>
-        </ol>
+        <p>
+          UbeBot does not apply robots.txt to media files and redirect links
+          that a platform's API gave us, or to documented public APIs.
+        </p>
 
         <h2 id="request-rate">Request rate</h2>
 
-        <p>For each site, UbeBot sends:</p>
-
-        <ul>
-          <li>A burst of at most 4 requests, then at most 1 request per second.</li>
-          <li>Fewer requests when the site's <code>Crawl-delay</code> asks for it.</li>
-        </ul>
-
         <p>
-          On a 429 or 503 response, UbeBot stops sending requests to that site
-          until the <code>Retry-After</code> time has passed. Without that
-          header, it waits 60 seconds.
-        </p>
-
-        <p>
-          Image and video files from ad and app store CDNs are fetched at up to
-          8 requests per second for each host.
+          UbeBot limits its request rate for each site, and slows down further
+          when your <code>Crawl-delay</code> asks it to. On a 429 or 503
+          response, it backs off and honors <code>Retry-After</code>.
         </p>
 
         <h2 id="block">How to block or slow down UbeBot</h2>
@@ -194,27 +119,17 @@ Crawl-delay: 10</code></pre>
         </p>
 
         <p>
-          Because UbeBot reads robots.txt again at most 5 minutes after its last
-          read, changes take effect within 5 minutes.
+          UbeBot re-reads robots.txt regularly, so changes take effect within a
+          few minutes.
         </p>
 
         <h2 id="verify">How to verify a request is from UbeBot</h2>
 
         <p>
-          Every UbeBot request is signed with HTTP Message Signatures (RFC
-          9421), following Web Bot Auth:
+          Every UbeBot request is signed with Web Bot Auth, which uses HTTP
+          Message Signatures (RFC 9421). Each request carries this header,
+          which names the key directory:
         </p>
-
-        <ul>
-          <li>The signature algorithm is Ed25519.</li>
-          <li>The signature tag is <code>web-bot-auth</code>.</li>
-          <li>
-            The signed components are <code>@authority</code> and
-            <code>signature-agent</code>.
-          </li>
-        </ul>
-
-        <p>Each request carries this header, which names the key directory:</p>
 
         <pre><code>Signature-Agent: "https://api.app.ube.dev"</code></pre>
 
@@ -230,14 +145,6 @@ Crawl-delay: 10</code></pre>
         </p>
 
         <p>UbeBot is being registered with Cloudflare's verified bots program.</p>
-
-        <h2 id="content">What Ube does with the content</h2>
-
-        <p>
-          Ube stores page titles, icons, screenshots and ad media, and shows
-          them to the customer who asked, attributed to and linked to their
-          source. Ube does not use the content to train AI models.
-        </p>
 
         <h2 id="contact">Contact</h2>
 

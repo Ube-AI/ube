@@ -1191,15 +1191,14 @@ dialog.modal-backdrop::backdrop {
   color: var(--ink);
   text-decoration-color: var(--body);
 }
-.legal-content ul,
-.legal-content ol {
+.legal-content ul {
   margin: 0 0 20px 0;
   padding-left: 24px;
 }
-.legal-content li {
+.legal-content ul li {
   margin-bottom: 10px;
 }
-.legal-content li::marker {
+.legal-content ul li::marker {
   color: var(--muted);
 }
 .legal-content code {
