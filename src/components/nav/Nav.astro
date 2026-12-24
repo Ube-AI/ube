@@ -27,9 +27,8 @@ const isAboutPage = pathname === "/about/"
 // into the flagship homepage. Maintainer remains absent from the flagship
 // nav (ADR 0006); these links appear only while already on its page.
 const homeSections = [
-  { label: "The Stack", anchor: "stack" },
-  { label: "How it Works", anchor: "loop" },
-  { label: "Insights", anchor: "insights" },
+  // PREVIEW ONLY: nav is How it Works (the homepage), Pricing, About
+  { label: "How it Works", anchor: "top" },
 ]
 const maintainerSections = [
   { label: "The Problem", anchor: "problem" },
