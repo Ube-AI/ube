@@ -1,4 +1,9 @@
 ---
+/* The [ube] lockup as outlines, so it renders the same whatever fonts the page
+   loads. Generated with ube-workspace/brand/build.py, the same geometry as the
+   brand files and the app wordmark: Host Grotesk SemiBold letters with +1%
+   tracking between Host Grotesk Medium brackets at 86%.
+   `size` is the letters' font size in px. */
 export interface Props {
   size?: number
 }
@@ -7,38 +12,23 @@ const { size = 30 } = Astro.props
 const sizeVar = `--wm-size: ${size}px`
 ---
 
-<span class="wordmark" style={sizeVar}>
-  <span class="wm-bracket wm-bracket-l" aria-hidden="true"></span>
-  <span class="wm-word">ube</span>
-  <span class="wm-bracket wm-bracket-r" aria-hidden="true"></span>
-</span>
+<svg class="wordmark" style={sizeVar} viewBox="0 0 2267 837" role="img" aria-label="ube">
+  <g class="wm-word"><path transform="translate(274.754 720) scale(1 -1)" d="M220.285 -12Q136.285 -12 86.5711 45.3572Q36.8568 102.714 36.8568 214.429V496H156.143V226Q156.143 159 182.143 124.358Q208.143 89.7148 257.286 89.7148Q312.428 89.7148 343.5 129.072Q374.571 168.429 374.571 239.714V496H494.572V0H374.571V74.7142Q352.571 34.4285 313.785 11.2143Q275 -12 220.285 -12Z"/><path transform="translate(822.754 720) scale(1 -1)" d="M334 -12Q276.715 -12 233.929 9.85709Q191.143 31.7142 165.143 70.8569V0H45.1426V720H165.143V422.857Q189.143 456.572 229.929 482.286Q270.715 508 334.286 508Q405 508 460 474Q515 440 546.572 381Q578.143 322 578.143 247Q578.143 172.714 546.572 113.857Q515 55 460 21.5Q405 -12 334 -12ZM309.571 92.572Q352.571 92.572 385.785 112.572Q419 132.572 437.714 167.429Q456.428 202.286 456.428 247.286Q456.428 293 437.714 328.357Q419 363.714 385.785 383.571Q352.571 403.428 309.571 403.428Q266.857 403.428 233.857 383.571Q200.857 363.714 182.143 328.714Q163.429 293.714 163.429 248Q163.429 202.286 182.143 167.429Q200.857 132.572 233.857 112.572Q266.857 92.572 309.571 92.572Z"/><path transform="translate(1434.754 720) scale(1 -1)" d="M280.286 -12Q205.286 -12 147.714 20.5Q90.1428 53 57.7142 110.786Q25.2856 168.571 25.2856 244.714Q25.2856 322.286 57.2142 381.714Q89.1428 441.143 147 474.571Q204.857 508 280.857 508Q354.286 508 409.572 475.857Q464.857 443.714 495.429 389.214Q526 334.714 526 266.857Q526 256.857 526 244.786Q526 232.714 524.286 219.428H112.143V296.571H405.142Q402.142 348.857 367.214 379.5Q332.286 410.142 280.714 410.142Q243.572 410.142 212.072 393.714Q180.572 377.285 161.929 344.5Q143.286 311.714 143.286 261.857V233.428Q143.286 187.143 161.5 154.072Q179.715 121 210.643 103.786Q241.572 86.5719 279.571 86.5719Q320.571 86.5719 348.571 105.072Q376.571 123.572 390.428 154.572H512Q498.572 107.429 466.357 69.6429Q434.143 31.8572 386.929 9.92859Q339.714 -12 280.286 -12Z"/></g>
+  <g class="wm-bracket"><path transform="translate(-66.346 697.5) scale(0.86 -0.86)" d="M77.1465 -162.141V811H323.997V721.576H180.284V-71.7162H323.997V-162.141Z"/><path transform="translate(2001.754 697.5) scale(0.86 -0.86)" d="M61.0027 -162.141V-71.7162H204.716V721.576H61.0027V811H307.853V-162.141Z"/></g>
+</svg>
 
 <style>
   .wordmark {
-    font-family: var(--font-sans);
-    font-size: var(--wm-size);
-    font-weight: 600;
-    color: var(--ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    position: relative;
-    line-height: 1;
+    display: block;
+    flex: none;
+    height: calc(var(--wm-size) * 0.8369);
+    aspect-ratio: 2267 / 837;
   }
   .wm-word {
-    display: inline-block;
+    fill: var(--ink);
   }
+  /* The brand bracket purple on dark surfaces (brand/README.md). */
   .wm-bracket {
-    display: inline-block;
-    width: 5px;
-    height: 0.88em;
-    border: 2.5px solid var(--accent);
-    transform: translateY(0.02em);
-  }
-  .wm-bracket-l {
-    border-right: none;
-  }
-  .wm-bracket-r {
-    border-left: none;
+    fill: #9166cb;
   }
 </style>

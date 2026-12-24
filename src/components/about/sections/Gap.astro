@@ -12,14 +12,9 @@
 // renders its finished state: Ube icon, no strike. The eyebrow and closing
 // line carry the argument on their own.
 //
-// The tiles are built in markup and CSS, not the PNG, so they track the
-// accent token. Geometry is measured off public/assets/favicons/logo-512.png
-// (512 grid, in fractions of the tile side): brackets 69 wide x 380 tall,
-// 49.5 stroke, inset 56 from the sides and 66 from the top; the "u" has a
-// 206 x-height. Brackets are built like Wordmark.astro's (open box, square
-// corners), only thicker, as in the icon. At text size the icon's own
-// margins read cramped, so `.gap-glyph` shrinks brackets + "u" inside the
-// tile without touching that geometry.
+// The tiles are built in markup and CSS. The Ube face carries the [u]
+// monogram as inline outlines from ube-workspace/brand/build.py, the same
+// geometry as the favicon.
 //
 // The visual rows are aria-hidden. The heading's accessible name is the
 // truthful sentence, so a screen reader never hears the struck line, or
@@ -52,11 +47,7 @@
                 <span class="gap-x"></span>
               </span>
               <span class="gap-face gap-face-ube">
-                <span class="gap-glyph">
-                  <span class="gap-bracket gap-bracket-l"></span>
-                  <span class="gap-u"></span>
-                  <span class="gap-bracket gap-bracket-r"></span>
-                </span>
+                <svg class="gap-glyph" viewBox="0 0 1024 1024"><g class="gap-glyph-u"><path transform="translate(339.762 705.053) scale(0.64028958 -0.64028958)" d="M220.285 -12Q136.285 -12 86.5711 45.3572Q36.8568 102.714 36.8568 214.429V496H156.143V226Q156.143 159 182.143 124.358Q208.143 89.7148 257.286 89.7148Q312.428 89.7148 343.5 129.072Q374.571 168.429 374.571 239.714V496H494.572V0H374.571V74.7142Q352.571 34.4285 313.785 11.2143Q275 -12 220.285 -12Z"/></g><g class="gap-glyph-brackets"><path transform="translate(121.359 690.647) scale(0.55064904 -0.55064904)" d="M77.1465 -162.141V811H323.997V721.576H180.284V-71.7162H323.997V-162.141Z"/><path transform="translate(690.641 690.647) scale(0.55064904 -0.55064904)" d="M61.0027 -162.141V-71.7162H204.716V721.576H61.0027V811H307.853V-162.141Z"/></g></svg>
               </span>
             </span>
             <span class="gap-line">
@@ -213,45 +204,18 @@
         color-mix(in oklab, var(--accent) 50%, var(--hairline-strong)),
       0 0 0.5em color-mix(in oklab, var(--accent) 24%, transparent);
   }
-  /* Brackets + "u" as one glyph, scaled down for breathing room inside the
-     tile. Transform only, so the em-based geometry below is unchanged. */
+  /* The [u] monogram as outlines, at the favicon's proportions. */
   .gap-glyph {
     position: absolute;
     inset: 0;
-    transform: scale(0.78);
+    width: 100%;
+    height: 100%;
   }
-  .gap-bracket {
-    position: absolute;
-    top: 0.129em;
-    width: 0.135em;
-    height: 0.742em;
-    box-sizing: border-box;
-    border: var(--t) solid var(--accent);
+  .gap-glyph-u {
+    fill: var(--ink);
   }
-  .gap-bracket-l {
-    left: 0.109em;
-    border-right: none;
-  }
-  .gap-bracket-r {
-    right: 0.109em;
-    border-left: none;
-  }
-  .gap-u {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-  }
-  /* Generated so the heading's text content stays the two sentences. */
-  .gap-u::before {
-    content: "u";
-    font-size: 0.737em;
-    /* logo-512.png's stem is ~0.19 of its x-height: Inter Medium. */
-    font-weight: 500;
-    line-height: 1;
-    color: var(--ink);
-    /* Inter's x-height sits below the em box's middle; lift it to centre. */
-    transform: translateY(-0.09em);
+  .gap-glyph-brackets {
+    fill: #9166cb;
   }
 
   /* The strike is a background bar, not text-decoration, so it can be
