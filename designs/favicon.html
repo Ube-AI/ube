@@ -3,60 +3,21 @@
 <head>
   <meta charset="UTF-8"/>
   <title>Ube favicon</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"/>
   <style>
-    :root {
-      /* Same tokens as the live site: charcoal canvas, off-white ink,
-         purple brackets. The favicon ships as one opaque tile so the
-         mark reads identically on any tab background and against any
-         iOS home-screen wallpaper. */
-      --canvas: #1e1e22;
-      --ink: #f5f5f2;
-      --accent: #6b3fa0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 512px;
-      height: 512px;
-      background: var(--canvas);
-      font-family: "Inter", system-ui, sans-serif;
-    }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-    }
-    .bracket {
-      width: 70px;
-      height: 380px;
-      border: 50px solid var(--accent);
-      flex-shrink: 0;
-    }
-    .bracket-l { border-right: none; }
-    .bracket-r { border-left: none; }
-
-    /* Perfectly center the lowercase "u" between the brackets.
-       Inter's lowercase u extends from x-height to baseline; we use
-       text-box-trim (Chrome 133+) to make the line-box equal the visible
-       glyph box, so flexbox can center it pixel-exactly. */
-    .u {
-      font-size: 380px;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--ink);
-      letter-spacing: -0.04em;
-      text-box: trim-both ex alphabetic;
-      -webkit-text-box: trim-both ex alphabetic;
-      display: inline-block;
-    }
+    /* The [u] monogram from ube-workspace/brand/build.py, on a full-bleed
+       charcoal tile so browsers and iOS can round or crop the corners
+       themselves. The letterforms are outlines, so no webfont is needed. */
+    * { margin: 0; padding: 0; }
+    html, body { width: 512px; height: 512px; }
+    svg { display: block; }
   </style>
 </head>
 <body>
-  <div class="bracket bracket-l"></div>
-  <div class="u">u</div>
-  <div class="bracket bracket-r"></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="512" height="512" fill="none" role="img" aria-label="ube">
+<title>ube</title>
+<rect width="512" height="512" rx="0" fill="#26252B"/>
+<g fill="#F2F0EB"><path transform="translate(339.762 705.053) scale(0.64028958 -0.64028958)" d="M220.285 -12Q136.285 -12 86.5711 45.3572Q36.8568 102.714 36.8568 214.429V496H156.143V226Q156.143 159 182.143 124.358Q208.143 89.7148 257.286 89.7148Q312.428 89.7148 343.5 129.072Q374.571 168.429 374.571 239.714V496H494.572V0H374.571V74.7142Q352.571 34.4285 313.785 11.2143Q275 -12 220.285 -12Z"/></g>
+<g fill="#9166CB"><path transform="translate(121.359 690.647) scale(0.55064904 -0.55064904)" d="M77.1465 -162.141V811H323.997V721.576H180.284V-71.7162H323.997V-162.141Z"/><path transform="translate(690.641 690.647) scale(0.55064904 -0.55064904)" d="M61.0027 -162.141V-71.7162H204.716V721.576H61.0027V811H307.853V-162.141Z"/></g>
+</svg>
 </body>
 </html>
