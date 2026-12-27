@@ -51,7 +51,7 @@ const jsonLd = buildJsonLdGraph([
 
       <article class="legal-content">
         <h1>Privacy Policy</h1>
-        <p class="legal-meta">Last updated August 15, 2026</p>
+        <p class="legal-meta">Last updated December 27, 2026</p>
 
         <p>
           Ube, Inc. (<strong>"Ube,"</strong>
@@ -212,12 +212,14 @@ const jsonLd = buildJsonLdGraph([
         </p>
 
         <p>
-          <strong>Session Replay.</strong> We may record anonymized sessions of
+          <strong>Session Replay.</strong> We may record sessions of
           how visitors interact with <a href="https://ube.dev">ube.dev</a> —
           including mouse movements, clicks, and pages viewed — to understand
-          which parts of the site are useful and where visitors get stuck. We do
-          not record keystrokes inside form fields, and we mask personal data
-          that would otherwise appear on screen.
+          which parts of the site are useful and where visitors get stuck. We also
+          record sessions of how signed-in users interact with the Ube app, to
+          help them when they get stuck. Recordings include what is shown on
+          screen and what is typed into form fields. We do not record passwords
+          or other credentials.
         </p>
 
         <p>
@@ -335,6 +337,19 @@ const jsonLd = buildJsonLdGraph([
               rel="noopener noreferrer"
             >
               amplitude.com/privacy
+            </a>.
+          </li>
+          <li>
+            <strong>PostHog</strong> (product analytics and session replay) — to
+            measure usage of <a href="https://ube.dev">ube.dev</a> and the Ube
+            app, and to understand how visitors and users interact with them.
+            See PostHog's privacy disclosures at{" "}
+            <a
+              href="https://posthog.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              posthog.com/privacy
             </a>.
           </li>
           <li>

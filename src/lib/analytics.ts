@@ -1,4 +1,4 @@
-// Ube — Analytics: Amplitude wrapper + tracking initializers.
+// Ube — Analytics: event dispatch + tracking initializers.
 //
 // The tracking primitives were `useEngagement…` / `useScrollDepth…` React
 // hooks while every page mounted a top-level React app island (slice 0001).
@@ -11,11 +11,13 @@
 // the lifetime of the document.
 //
 // `track()` is the single dispatch point for every event in the app. It fans
-// each call out to two sinks: Amplitude (product analytics) and Cloudflare
-// Zaraz (ad platforms — LinkedIn and Reddit today, Meta / Google Ads later). The
+// each call out to three sinks: Amplitude and PostHog (product analytics) and
+// Cloudflare Zaraz (ad platforms — LinkedIn and Reddit today, Meta / Google Ads
+// later). PostHog's setup lives in `lib/posthog.ts`. The
 // Zaraz mapping lives in `lib/conversions.ts`; keeping the fan-out inside
 // `track()` means no call site has to know the ad layer exists.
 import { pushConversion } from "@/lib/conversions"
+import { captureInPostHog } from "@/lib/posthog"
 
 // Loose Amplitude shape — we only use `.track` and the dynamic plugins are
 // initialized inline in BaseLayout.astro. Keep this an `any` rather than
@@ -32,6 +34,7 @@ export const track = (name: string, props?: Record<string, unknown>): void => {
   try {
     window.amplitude?.track(name, props)
   } catch {}
+  captureInPostHog(name, props)
   // Separate try/catch so a Zaraz hiccup can never take down Amplitude tracking.
   try {
     pushConversion(name, props)

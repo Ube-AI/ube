@@ -19,6 +19,7 @@
     "@paper-design/shaders": "0.0.78",
     "@phosphor-icons/react": "^2.1.10",
     "nanostores": "^1.4.2",
+    "posthog-js": "^1.467.13",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
