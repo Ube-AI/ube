@@ -46,6 +46,11 @@ const startPostHog = async (
     capture_heatmaps: true,
     capture_dead_clicks: true,
     capture_performance: { web_vitals: true, network_timing: true },
+    // Unused, and PostHog downloads its code on every page unless told not to.
+    disable_surveys: true,
+    // Sends a recording's start sooner. The homepage's is too large for the
+    // browser to send once the visitor is leaving, so a short visit loses it.
+    request_queue_config: { flush_interval_ms: 250 },
     // Started below, once the recorder is here.
     disable_session_recording: true,
     session_recording: {
