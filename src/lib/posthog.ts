@@ -19,10 +19,22 @@ export const initPostHog = (): void => {
   const isLive =
     location.hostname === "ube.dev" || location.hostname.endsWith(".ube.dev")
   if (!isLive && !location.search.includes("posthog=1")) return
-  client = import("posthog-js")
-    .then(({ default: posthog }) => {
+  client = Promise.all([
+    import("posthog-js"),
+    // Bundled, because ad blockers list these files by name on any domain.
+    import("posthog-js/dist/posthog-recorder"),
+    import("posthog-js/dist/dead-clicks-autocapture"),
+    import("posthog-js/dist/web-vitals-with-attribution"),
+  ])
+    .then(([{ default: posthog }]) => {
       posthog.init(PROJECT_TOKEN, {
-        api_host: "https://us.i.posthog.com",
+        // PostHog's proxy on our own domain, because ad blockers list PostHog's.
+        // They block `/i/v0/e/` on any domain too; PostHog also takes events at `/e/`.
+        api_host: "https://u.ube.dev",
+        rewriteRequestPath: (url) => {
+          if (url.pathname === "/i/v0/e/") url.pathname = "/e/"
+          return url
+        },
         ui_host: "https://us.posthog.com",
         defaults: "2026-08-30",
         person_profiles: "always",
