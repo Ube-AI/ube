@@ -183,6 +183,9 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     <div class="footer-curtain" aria-hidden="true">
       <span class="footer-curtain-text">ube</span>
     </div>
+    <!-- Before every script that calls track(), because PostHog misses events
+         tracked before this one starts it. -->
+    <script src="./page-tracking.client.ts"></script>
     <!-- The direct-link bootstrap runs before hydration and opens the shared
          store for URLs such as `/?request-access`. Loading the island eagerly
          makes the requested form appear as soon as its bundle is ready. -->
@@ -197,7 +200,6 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
         <script is:inline type="module" src="/src/dev/tweaks-panel.client.tsx"></script>
       )
     }
-    <script src="./page-tracking.client.ts"></script>
     <!-- Lazily mounts Paper Warp canvases on opted-in decorative surfaces. -->
     <script src="./warp-shader.client.ts"></script>
     <!-- Global tap-to-toggle for inline glossary terms (<Term>). One

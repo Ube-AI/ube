@@ -36,7 +36,7 @@
 //     into the request URL verbatim (LinkedIn's takes no custom fields at all).
 //     So the one piece of PII we send — the lead's email — is canonicalized
 //     and SHA-256 hashed here, in the browser, to Reddit's spec; only the hash
-//     ever leaves the page.
+//     reaches Zaraz.
 import { getAttribution } from "@/lib/attribution"
 
 declare global {

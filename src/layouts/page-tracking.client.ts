@@ -12,9 +12,11 @@ import {
   initScrollDepthTracking,
 } from "@/lib/analytics"
 import { captureAttribution } from "@/lib/attribution"
+import { initPostHog } from "@/lib/posthog"
 
 // Stash any ad click IDs / UTM tags from the landing URL before the user
 // navigates deeper — the Request-access form reads them back as hidden fields.
 captureAttribution()
+initPostHog()
 initEngagementTracking()
 initScrollDepthTracking()
