@@ -2,7 +2,7 @@
 //
 // The tracking primitives were `useEngagement…` / `useScrollDepth…` React
 // hooks while every page mounted a top-level React app island (slice 0001).
-// Slice 0008 dissolved those islands — terms and privacy ship near-zero JS
+// Slice 0008 dissolved those islands — terms and privacy ship no React of their own
 // now and the landing page mounts only the components that actually need
 // hydration (HowItWorks, FAQ, the conversion modal). So the trackers were
 // rewritten as plain functions that are invoked once from a vanilla

@@ -6,7 +6,7 @@
 // the `PrivacyPageApp` React island. With the per-page islands dissolved,
 // the static markup moves here as plain `.astro` so the route ships
 // near-zero JS (only the conversion-modal island + nano store +
-// page-tracking script, all from BaseLayout).
+// page-tracking script, all from BaseLayout) plus analytics on ube.dev.
 import LegalSidebar from "@/components/sections/LegalSidebar.astro"
 import { CONTACT_EMAIL } from "@/constants"
 import BaseLayout from "@/layouts/BaseLayout.astro"
@@ -20,7 +20,7 @@ import {
 
 const pageUrl = new URL("/privacy-policy/", Astro.site).href
 const siteUrl = new URL("/", Astro.site).href
-const dateModified = "2026-08-15"
+const dateModified = "2026-12-27"
 const title = "Privacy Policy — Ube"
 const description =
   "Privacy Policy for Ube, a software platform by Ube, Inc."
@@ -216,8 +216,8 @@ const jsonLd = buildJsonLdGraph([
           how visitors interact with <a href="https://ube.dev">ube.dev</a> —
           including mouse movements, clicks, and pages viewed — to understand
           which parts of the site are useful and where visitors get stuck. We also
-          record sessions of how signed-in users interact with the Ube app, to
-          help them when they get stuck. Recordings include what is shown on
+          record sessions of how people use the Ube app, to help them when they
+          get stuck. Recordings include what is shown on
           screen and what is typed into form fields. We do not record passwords
           or other credentials.
         </p>

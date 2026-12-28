@@ -11,9 +11,9 @@
 // see conversions.ts).
 //
 // Scope note — who consumes what:
-//   - Amplitude's Browser SDK already auto-captures every URL param below as
-//     marketing attribution, so we deliberately do NOT re-send any of it to
-//     Amplitude — that would be duplicate noise. See the marketing-attribution
+//   - Amplitude's and PostHog's browser SDKs already auto-capture every URL
+//     param below as marketing attribution, so we deliberately do NOT re-send
+//     any of it to them — that would be duplicate noise. See the marketing-attribution
 //     docs.
 //   - Basin records nothing on its own, so the Request-access form sends the
 //     full set (getAttribution) for retargeting.
