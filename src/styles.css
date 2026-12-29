@@ -327,7 +327,7 @@ section[id] {
 }
 @media (max-width: 640px) {
   .container {
-    padding: 0 20px;
+    padding: 0 24px;
   }
 }
 

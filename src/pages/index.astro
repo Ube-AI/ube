@@ -6,14 +6,7 @@
 // Ube Maintainer is the de-emphasised sibling and lives at /maintainer/.
 import { TWEAK_DEFAULTS } from "@/data/tweak-defaults"
 import { CARD_TONES, getUbe } from "@/lib/palette"
-import FinalCta from "@/components/publisher/sections/FinalCta.astro"
-import Hero from "@/components/publisher/sections/Hero.astro"
-import Insights from "@/components/publisher/sections/Insights.astro"
-import Loop from "@/components/publisher/sections/Loop.astro"
-import Moat from "@/components/publisher/sections/Moat.astro"
-import Problems from "@/components/publisher/sections/Problems.astro"
-import Stack from "@/components/publisher/sections/Stack.astro"
-import TrustedBy from "@/components/sections/TrustedBy.astro"
+import LoopHome from "@/components/preview/LoopHome.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import {
   buildBreadcrumbSchema,
@@ -77,13 +70,6 @@ const jsonLd = buildJsonLdGraph([
   </style>
 
   <main class="publisher-page">
-    <Hero />
-    <TrustedBy />
-    <Problems />
-    <Stack />
-    <Loop />
-    <Insights />
-    <Moat />
-    <FinalCta />
+    <LoopHome />
   </main>
 </BaseLayout>

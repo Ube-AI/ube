@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap");
+/* The DESIGN.md charcoal system layered over the current site styles. Interim: these
+   overrides fold into styles.css and the section components as the site is rebuilt. */
+:root,
+body,
+body[data-accent-mode] {
+  --canvas: #26252b;
+  --canvas-soft: #33313a;
+  --deep: #1c1b20;
+  --surface-card: #323138;
+  --surface-elevated: #3b3a42;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-soft: rgba(255, 255, 255, 0.05);
+  --hairline-strong: rgba(255, 255, 255, 0.12);
+  --ink: #f2f0eb;
+  --body: #a9a6ae;
+  --muted: #96939c;
+  --muted-soft: #6e6c76;
+  --cta-fill: #f2f0eb;
+  --cta-fill-hover: #ffffff;
+  --cta-text: #26252b;
+  --font-sans:
+    "Host Grotesk", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code:
+    "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono:
+    "Host Grotesk", "Inter Variable", ui-sans-serif, system-ui, sans-serif !important;
+  --font-ui:
+    "Host Grotesk", "Inter Variable", ui-sans-serif, system-ui, sans-serif !important;
+}
+* {
+  text-transform: none !important;
+}
+h1 {
+  letter-spacing: 0.004em;
+}
+h2,
+h3 {
+  letter-spacing: 0.01em;
+}
+:root,
+body,
+body[data-accent-mode],
+[style*="--accent"] {
+  --translucent-border-width: 1px;
+  --card-bg: #323138 !important;
+  --card-border: rgba(255, 255, 255, 0.07) !important;
+  --card-border-strong: rgba(255, 255, 255, 0.12);
+  --accent: #b08fed !important;
+  --accent-hover: #c9b3f5 !important;
+  --accent-soft: #4f3d7a !important;
+  --accent-tint: rgba(176, 143, 237, 0.14) !important;
+  --accentHover: #c9b3f5 !important;
+  --accentSoft: #4f3d7a !important;
+  --accentTint: rgba(176, 143, 237, 0.14) !important;
+  --cardBg: #323138 !important;
+  --cardBorder: rgba(255, 255, 255, 0.07) !important;
+  --accent-2: #b08fed;
+  --accent-2-soft: #4f3d7a;
+  --accent-2-tint: rgba(176, 143, 237, 0.14);
+  --mark: var(--accent);
+  --mark-soft: var(--accent-soft);
+  --mark-tint: var(--accent-tint);
+  --cta-secondary-border: rgba(255, 255, 255, 0.14);
+  --r-xs: 2px;
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 4px;
+  --r-xl: 6px;
+}
+.t-caption-uc,
+.eyebrow,
+.pill,
+.field-label {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0 !important;
+}
+.eyebrow {
+  font-size: 22px;
+  font-weight: 600;
+  gap: 12px;
+  /* Eyebrows in the accent */
+  color: var(--accent) !important;
+}
+.eyebrow::before {
+  display: none !important;
+}
+.step-copy .eyebrow {
+  color: var(--accent);
+  font-size: 22px;
+}
+@media (max-width: 640px) {
+  .eyebrow,
+  .step-copy .eyebrow {
+    font-size: 17px;
+  }
+}
+.t-display-mega,
+.t-display-xl,
+.t-display-lg,
+.t-display-md {
+  letter-spacing: 0.01em;
+}
+.stack-dotgrid {
+  display: none !important;
+}
+footer,
+.footer {
+  background: var(--deep);
+}
+.wordmark {
+  align-items: baseline !important;
+  gap: 0.06em !important;
+  letter-spacing: 0.01em;
+}
+.wordmark .wm-bracket {
+  display: none !important;
+}
+.wordmark::before,
+.wordmark::after {
+  font-weight: 400;
+  font-size: 0.918em;
+  color: #9166cb;
+  transform: translateY(-0.038em);
+  display: inline-block;
+}
+.wordmark::before {
+  content: "[";
+}
+.wordmark::after {
+  content: "]";
+}
+
+/* Labels and UI text use Host Grotesk; a monospace face stays only for code (font variables set above). */
+.font-mono {
+  font-family: var(--font-mono) !important;
+}
+code,
+pre,
+kbd,
+samp,
+pre *,
+code * {
+  font-family: var(--font-code) !important;
+}
+
+/* Dec 14 prototype updates */
+/* No dot textures */
+.trusted-band-grid {
+  display: none !important;
+}
+.about-hero-grid {
+  background: radial-gradient(
+    ellipse 45% 55% at 26% 62%,
+    color-mix(in oklab, var(--accent) 14%, transparent),
+    transparent 70%
+  ) !important;
+}
+/* Homepage: carousel sits above the closing section; bands alternate light, dark carousel, light closing section, darkest footer */
+.publisher-page .trusted-band {
+  background: var(--canvas) !important;
+}
+.publisher-page .publisher-final {
+  background-color: var(--canvas-soft) !important;
+}
+/* Pricing: bigger "Save 20%" */
+[class*="save-text"] {
+  font-size: 13px !important;
+  font-weight: 600;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-family: var(--font-sans) !important;
+}
+[class*="billing-option"] {
+  padding: 0 16px !important;
+}
+/* About: mission brackets reach above the cap height and below the descenders, like the logo */
+.mission-bracket {
+  margin-block: -0.06em -0.24em !important;
+}
