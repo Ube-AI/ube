@@ -219,7 +219,6 @@
   font-size: 9.5px;
   letter-spacing: 0.2em;
   color: var(--muted-soft);
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .fl-tok {

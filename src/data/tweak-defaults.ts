@@ -4,24 +4,34 @@
 // disk; Vite HMR then re-renders the page with the new defaults. The
 // middleware's parser expects each line in the block to be `key: "value",`,
 // so don't reformat it by hand.
-export type AccentValue = "lift" | "flesh" | "heart" | "deep" | "core" | "wine"
+export type AccentValue =
+  | "lavender"
+  | "lift"
+  | "flesh"
+  | "heart"
+  | "deep"
+  | "core"
+  | "wine"
 export type HeroVariant = "pr" | "minimal" | "split"
 export type HeroCopy = "agent" | "autopilot"
-export type CardTone = "warm" | "neutral" | "slate" | "plum" | "forest"
-export type AccentStrategy = "single" | "split"
+export type CardTone =
+  | "charcoal"
+  | "warm"
+  | "neutral"
+  | "slate"
+  | "plum"
+  | "forest"
 
 export type TweakDefaults = {
   accent: AccentValue
   heroVariant: HeroVariant
   heroCopy: HeroCopy
   cardTone: CardTone
-  accentStrategy: AccentStrategy
 }
 
 export const TWEAK_DEFAULTS: TweakDefaults = /*EDITMODE-BEGIN*/ {
-  accent: "lift",
+  accent: "lavender",
   heroVariant: "pr",
   heroCopy: "autopilot",
-  cardTone: "neutral",
-  accentStrategy: "split",
+  cardTone: "charcoal",
 } /*EDITMODE-END*/

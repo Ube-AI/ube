@@ -576,7 +576,7 @@ const bracketOuter = bracketInner + 5
     stroke-width: 2;
   }
   .imap-hub-core {
-    fill: #18181c;
+    fill: var(--deep);
     stroke: var(--accent-hover);
     stroke-width: 1.5;
   }
@@ -584,6 +584,7 @@ const bracketOuter = bracketInner + 5
     fill: var(--ink);
     font-family: var(--font-sans);
     font-weight: 600;
+    letter-spacing: 0.01em;
     text-anchor: middle;
   }
   .imap-hub-bracket {
@@ -596,22 +597,22 @@ const bracketOuter = bracketInner + 5
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px 16px;
+    gap: 6px 18px;
     /* The layout keeps room below the lowest tools (BOTTOM_ROOM in
        scripts/layout-integrations-map.ts), so the legend sits close. */
     margin: 8px 0 0;
     padding: 0;
     list-style: none;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.88px;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
   }
   .imap-legend li {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
   }
   .imap-legend-dot {
     width: 6px;

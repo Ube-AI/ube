@@ -1,0 +1,264 @@
+---
+// The hero's drawing of the loop: the four steps around a ring, each a link to
+// its band further down. A light runs around the ring and each step brightens
+// as the light passes it.
+import { loopSteps } from "@/data/loop-steps"
+
+const LAP_SECONDS = 16
+const CENTER = 280
+const RADIUS = 200
+// Where each step's pill sits, clockwise from the top. The side pills sit 10
+// inside the ring so the drawing keeps a margin.
+const places = [
+  { x: 280, y: 80, width: 168 },
+  { x: 470, y: 280, width: 148 },
+  { x: 280, y: 480, width: 148 },
+  { x: 90, y: 280, width: 148 },
+] as const
+const PILL_HEIGHT = 60
+
+const nodes = places.map((place, index) => {
+  const step = loopSteps[index]
+  if (!step) throw new Error("The wheel has more places than the loop has steps.")
+  const quartersLeft = (places.length - index) % places.length
+  return {
+    ...place,
+    ...step,
+    // A negative delay starts each pill at its own point in the lap.
+    phase: `--phase: ${(-quartersLeft * LAP_SECONDS) / places.length}s`,
+  }
+})
+// An arrowhead halfway between each pair of steps, pointing clockwise.
+const arrows = [45, 135, 225, 315].map((angle) => {
+  const radians = ((angle - 90) * Math.PI) / 180
+  const x = (CENTER + RADIUS * Math.cos(radians)).toFixed(1)
+  const y = (CENTER + RADIUS * Math.sin(radians)).toFixed(1)
+  return `translate(${x} ${y}) rotate(${angle})`
+})
+const names = loopSteps.map((step) => step.label)
+---
+
+<figure class="loop-wheel">
+  <div class="wheel">
+    <svg
+      viewBox="0 0 560 560"
+      role="group"
+      aria-label={`The Ube loop: ${names.join(", ")}, and back to ${names[0]}`}
+    >
+      <circle class="ring" cx={CENTER} cy={CENTER} r={RADIUS} />
+      <circle class="ring-dashes" cx={CENTER} cy={CENTER} r={RADIUS} />
+      {
+        arrows.map((transform) => (
+          <path class="arrow" d="M-7,-7 L0,0 L-7,7" transform={transform} />
+        ))
+      }
+      <g class="runner">
+        <circle cx={CENTER} cy={CENTER - RADIUS} r="7" />
+      </g>
+
+      <g class="hub" aria-hidden="true">
+        <circle cx={CENTER} cy={CENTER} r="96" />
+        <text x={CENTER} y="290">
+          <tspan class="hub-bracket" dy="-1">[</tspan><tspan
+            class="hub-word"
+            dy="1">ube</tspan
+          ><tspan class="hub-bracket" dy="-1">]</tspan>
+        </text>
+        <text class="hub-caption" x={CENTER} y="320">runs the loop</text>
+      </g>
+
+      {
+        nodes.map((node) => (
+          <a class="node" href={`#${node.id}`} style={node.phase}>
+            <rect
+              x={node.x - node.width / 2}
+              y={node.y - PILL_HEIGHT / 2}
+              width={node.width}
+              height={PILL_HEIGHT}
+              rx={PILL_HEIGHT / 2}
+            />
+            <text x={node.x} y={node.y + 7}>
+              <tspan class="node-num">{node.num}</tspan> {node.label}
+            </text>
+          </a>
+        ))
+      }
+    </svg>
+  </div>
+  <figcaption>{names.join(" · ")}, on repeat.</figcaption>
+</figure>
+
+<style define:vars={{ lap: `${LAP_SECONDS}s` }}>
+  .loop-wheel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    min-width: 0;
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .wheel {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1;
+  }
+  .wheel::before {
+    content: "";
+    position: absolute;
+    inset: 13%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--glow) 30%, transparent),
+      color-mix(in oklab, var(--glow) 9%, transparent) 55%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  text {
+    font-family: var(--font-sans);
+    text-anchor: middle;
+  }
+
+  .ring,
+  .ring-dashes,
+  .arrow {
+    fill: none;
+  }
+  .ring {
+    stroke: var(--hairline);
+    stroke-width: 2;
+  }
+  .ring-dashes,
+  .arrow {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ring-dashes {
+    stroke-dasharray: 4 10;
+    opacity: 0.55;
+  }
+  .runner {
+    transform-origin: 280px 280px;
+    animation: wheel-lap var(--lap) linear infinite;
+  }
+  .runner circle {
+    fill: var(--accent-hover);
+    filter: drop-shadow(0 0 8px var(--accent));
+  }
+
+  .hub circle {
+    fill: var(--deep);
+    stroke: var(--hairline);
+  }
+  .hub-word {
+    fill: var(--ink);
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .hub-bracket {
+    fill: var(--accent);
+    font-size: 36.7px;
+    font-weight: 400;
+  }
+  .hub-caption {
+    fill: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .node,
+  .node rect,
+  .node-num {
+    animation: node-lit var(--lap) linear var(--phase) infinite;
+  }
+  .node rect {
+    fill: var(--surface-card);
+    stroke: var(--hairline);
+    stroke-width: 1.5;
+    animation-name: node-edge;
+  }
+  .node text {
+    fill: var(--ink);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.004em;
+  }
+  .node .node-num {
+    fill: var(--muted);
+    font-weight: 500;
+    animation-name: node-num;
+  }
+  .node:hover rect,
+  .node:focus-visible rect {
+    stroke: var(--accent);
+    animation: none;
+  }
+
+  @keyframes wheel-lap {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes node-lit {
+    0%,
+    6%,
+    94%,
+    100% {
+      opacity: 1;
+    }
+    22%,
+    93.4% {
+      opacity: 0.78;
+    }
+  }
+  @keyframes node-edge {
+    0%,
+    6%,
+    94%,
+    100% {
+      stroke: var(--accent);
+    }
+    22%,
+    93.4% {
+      stroke: var(--hairline);
+    }
+  }
+  @keyframes node-num {
+    0%,
+    6%,
+    94%,
+    100% {
+      fill: var(--ink);
+    }
+    22%,
+    93.4% {
+      fill: var(--muted);
+    }
+  }
+  /* Held at the start of the lap, with the first step lit. */
+  @media (prefers-reduced-motion: reduce) {
+    .runner,
+    .node,
+    .node rect,
+    .node-num {
+      animation-play-state: paused;
+    }
+  }
+</style>

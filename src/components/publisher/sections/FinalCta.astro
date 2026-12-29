@@ -1,15 +1,15 @@
 ---
-// Shared closing CTA — the homepage's, reused as-is on /about/. Each page
-// passes its own `source` so Request access clicks stay attributed to the
-// page they came from.
+// The About page's closing CTA (the homepage's is HomeFinalCta.astro). The
+// page passes its own `source` so Request access clicks stay attributed to
+// the page they came from.
 import { ArrowRightIcon } from "@phosphor-icons/react"
 import type { ModalSource } from "@/stores/request-access"
 
 export interface Props {
-  source?: ModalSource
+  source: ModalSource
 }
 
-const { source = "home_final_cta" } = Astro.props
+const { source } = Astro.props
 ---
 
 <section class="publisher-final paper-shader" data-warp-shader>

@@ -27,7 +27,6 @@ const isAboutPage = pathname === "/about/"
 // into the flagship homepage. Maintainer remains absent from the flagship
 // nav (ADR 0006); these links appear only while already on its page.
 const homeSections = [
-  // PREVIEW ONLY: nav is How it Works (the homepage), Pricing, About
   { label: "How it Works", anchor: "top" },
 ]
 const maintainerSections = [
@@ -203,7 +202,7 @@ const showDashboardLink = true
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(30, 30, 34, 0.78);
+    background: color-mix(in srgb, var(--deep) 78%, transparent);
     backdrop-filter: blur(14px) saturate(140%);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     border-bottom: 1px solid transparent;
@@ -242,7 +241,7 @@ const showDashboardLink = true
     transition: opacity 220ms ease-out;
   }
   .topnav.scrolled {
-    background: rgba(30, 30, 34, 0.94);
+    background: color-mix(in srgb, var(--deep) 94%, transparent);
   }
   .topnav.scrolled::after {
     opacity: 1;
@@ -288,7 +287,7 @@ const showDashboardLink = true
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: var(--mark);
+    background: var(--accent);
   }
 
   /* Nav right cluster — flex-by-class so the @media hide on phone wins
@@ -423,11 +422,10 @@ const showDashboardLink = true
     align-self: center;
   }
   .mobile-menu-tag {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.6px;
-    text-transform: uppercase;
     color: var(--muted-soft);
     padding: 3px 7px;
     border: 1px solid var(--hairline-strong);

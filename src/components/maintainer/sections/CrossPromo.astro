@@ -3,14 +3,13 @@
 // back to the flagship at `/` (ADR 0006). The two products are no longer
 // co-equal halves, so this reads as an upsell into Ube rather than a
 // sideways "meet the sibling". Minimal content (a title + one CTA) framed in
-// a gold-tinted card that pops against the darker `--canvas` band. The CTA
+// an accent-tinted card that pops against the darker `--canvas` band. The CTA
 // is a plain `<a href="/">`; the colocated `cross-promo.client.ts` fires a
 // `cross_promo_clicked` analytics event before navigation so we can measure
 // how much Maintainer traffic converts into flagship interest.
 //
-// Leans on the secondary "coconut" accent (--accent-2) so it reads as a
-// distinct sibling product and doesn't compete with the white "Request
-// access" button in the FinalCta band right below it.
+// The CTA is outlined in the accent so it doesn't compete with the white
+// "Request access" button in the FinalCta band right below it.
 import { ArrowRightIcon } from "@phosphor-icons/react"
 ---
 
@@ -48,7 +47,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react"
     border-radius: var(--r-xl);
     background: linear-gradient(
       135deg,
-      var(--accent-2-tint),
+      var(--accent-tint),
       var(--card-bg) 60%
     );
     border: 1px solid var(--card-border);
@@ -60,7 +59,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react"
     inset: 0;
     background: radial-gradient(
       ellipse 60% 130% at 100% 0%,
-      var(--accent-2-tint),
+      var(--accent-tint),
       transparent 60%
     );
     pointer-events: none;
@@ -107,8 +106,8 @@ import { ArrowRightIcon } from "@phosphor-icons/react"
     height: 48px;
     padding: 0 24px;
     border-radius: var(--r-pill);
-    border: 1px solid var(--accent-2);
-    color: var(--accent-2);
+    border: 1px solid var(--accent);
+    color: var(--accent);
     background: rgba(0, 0, 0, 0.12);
     font-family: var(--font-sans);
     font-size: 15px;
@@ -121,12 +120,12 @@ import { ArrowRightIcon } from "@phosphor-icons/react"
       transform 160ms ease-out;
   }
   .xpromo-cta:hover {
-    background: var(--accent-2);
+    background: var(--accent);
     color: var(--canvas);
     transform: translateY(-2px);
   }
   .xpromo-cta:focus-visible {
-    outline: 2px solid var(--accent-2);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
   .xpromo-cta :global(svg) {

@@ -38,12 +38,11 @@ import Rb2b from "./Rb2b.astro"
 
 // Self-hosted variable fonts (cuts ~180ms median LCP vs. the Google CDN).
 // One file per family covers every weight we use — see styles.css where
-// "Inter Variable" / "JetBrains Mono Variable" are wired into --font-sans
-// / --font-mono.
-import "@fontsource-variable/inter"
+// "Host Grotesk Variable" / "JetBrains Mono Variable" are wired into
+// --font-sans / --font-mono.
+import "@fontsource-variable/host-grotesk"
 import "@fontsource-variable/jetbrains-mono"
 import "@/styles.css"
-import "@/design-preview.css"
 
 export interface Props {
   title: string
@@ -55,13 +54,6 @@ export interface Props {
   ogImageAlt?: string
   ogType?: string
   jsonLd?: object | object[]
-  // Optional accent-mode flag rendered as `body[data-accent-mode]`. Only
-  // the landing page passes this (split mode reroutes structural marks to
-  // the coconut secondary — see styles.css `body[data-accent-mode="split"]`).
-  // Pre-spec-0008 the landing-page React island set this on `document.body`
-  // at runtime; baking it into the server-rendered <body> attribute keeps
-  // the rule active without shipping a JS thunk.
-  accentMode?: string
 }
 
 const defaultOgImagePath = "/assets/social/og-image.jpg"
@@ -75,7 +67,6 @@ const {
   ogImageAlt = defaultOgImageAlt,
   ogType = "website",
   jsonLd,
-  accentMode,
 } = Astro.props
 
 // Always render an array — keeps the loop trivial whether the page passes
@@ -139,7 +130,7 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Browser chrome tint (matches --canvas in styles.css) -->
-    <meta name="theme-color" content="#1e1e22" />
+    <meta name="theme-color" content="#26252b" />
     <!-- The site is dark-only. color-scheme gives native controls and
          scrollbars the dark theme; the lock stops the Dark Reader extension
          from re-theming the pages, which turns the white Request access
@@ -171,7 +162,7 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     <Amplitude />
     <Rb2b />
   </head>
-  <body data-accent-mode={accentMode}>
+  <body>
     <!-- The page itself acts as a "curtain" that lifts off the wordmark
          below. Everything that scrolls naturally with the page goes inside
          `.page-content`; the fixed wordmark is a sibling, pinned to the

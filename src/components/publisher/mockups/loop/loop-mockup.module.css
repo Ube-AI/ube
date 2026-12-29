@@ -1,0 +1,73 @@
+/* The pieces the four loop mockups share: cards, text sizes, chips and
+   buttons. Each mockup styles its own layout. */
+.card {
+  padding: 18px;
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+}
+.card + .card {
+  margin-top: 12px;
+}
+
+.title,
+.text {
+  max-width: 520px;
+  margin: 16px 0 0;
+  color: var(--body);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.title {
+  font-weight: 600;
+  letter-spacing: 0.004em;
+}
+.label,
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+.label {
+  font-weight: 500;
+}
+.meta {
+  line-height: 1.4;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, currentColor 16%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.success {
+  color: var(--success);
+}
+.warning {
+  color: var(--warning);
+}
+.accent {
+  color: var(--accent);
+}
+
+/* Drawn like a button, but the mockups are pictures: nothing to press. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.primary {
+  background: var(--cta-fill);
+  border-color: transparent;
+  color: var(--cta-text);
+}

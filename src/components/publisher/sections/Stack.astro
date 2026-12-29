@@ -1,51 +1,60 @@
 ---
-import StackMap from "@/components/publisher/mockups/StackMap.astro"
+import IntegrationsMap from "@/components/publisher/mockups/IntegrationsMap.astro"
+import SectionHeading from "@/components/publisher/sections/SectionHeading.astro"
 ---
 
-<section class="section stack-section" id="stack">
+<section class="section-tall stack-section" id="stack">
   <div class="container stack-layout">
-    <div>
-      <div class="eyebrow">The stack</div>
-      <h2 class="t-display-lg publisher-section-title">
-        Ube is <em>the</em> orchestrator.
-      </h2>
-      <p class="t-body-md body publisher-section-copy">
-        Under the hood, Ube's agentic AI platform runs the same market-leading tools the top studios use.
-        Because it knows your app, it is able to wire them optimally.
-        When your app outgrows Ube, the distribution stack is yours to keep.
-      </p>
+    <SectionHeading
+      eyebrow="The stack"
+      title="Plugs into the tools top studios already run."
+      lede="Ube connects to your code and your accounts, then orchestrates them. You keep ownership of everything."
+    />
+    <div class="stack-map">
+      <IntegrationsMap />
     </div>
-    <StackMap />
   </div>
 </section>
 
 <style>
   .stack-section {
-    position: relative;
-    background: var(--canvas);
-    overflow: hidden;
-    isolation: isolate;
+    background: var(--canvas-soft);
+    overflow-x: clip;
   }
   .stack-layout {
-    position: relative;
-    z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(420px, 1fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
     align-items: center;
+    gap: 56px;
   }
-  .publisher-section-title {
-    margin: 18px 0 0;
-    max-width: 840px;
+  .stack-map {
+    position: relative;
+    isolation: isolate;
+    max-width: 520px;
   }
-  .publisher-section-copy {
-    margin: 18px 0 0;
-    max-width: 680px;
-    line-height: 1.65;
+  /* Centred on Ube in the drawing, above the legend. */
+  .stack-map::before {
+    content: "";
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    z-index: -1;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--glow) 30%, transparent),
+      color-mix(in oklab, var(--glow) 9%, transparent) 55%,
+      transparent
+    );
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
-  @media (max-width: 1100px) {
+  @media (max-width: 900px) {
     .stack-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
     }
   }
 </style>

@@ -1,0 +1,56 @@
+---
+// The homepage's closing CTA. FinalCta.astro is the About page's.
+import { ArrowRightIcon } from "@phosphor-icons/react"
+import SectionHeading from "@/components/publisher/sections/SectionHeading.astro"
+import type { ModalSource } from "@/stores/request-access"
+
+const source: ModalSource = "home_final_cta"
+---
+
+<section class="home-final">
+  <div class="container home-final-inner">
+    <SectionHeading
+      title="Let’s grow your app together."
+      lede="Bring the app. Ube brings the loop."
+      center
+    />
+    <div class="home-final-ctas">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-publisher-final-cta={source}
+      >
+        Request access
+        <ArrowRightIcon size={14} aria-hidden="true" />
+      </button>
+      <a class="btn btn-secondary" href="#loop">See the loop again</a>
+    </div>
+  </div>
+</section>
+
+<script src="./final-cta.client.ts"></script>
+
+<style>
+  .home-final {
+    padding: 128px 0;
+    background: var(--canvas-soft);
+  }
+  .home-final-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  .home-final-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  /* Keeps the two buttons on one row on a phone. */
+  @media (max-width: 640px) {
+    .home-final-ctas .btn {
+      padding-inline: 16px;
+    }
+  }
+</style>

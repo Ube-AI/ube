@@ -183,9 +183,3 @@ export const heroLayout = {
 }
 
 export const nodeIds: NodeId[] = ["ube", ...tools.map((tool) => tool.id)]
-const rightmostRim = Math.max(
-  ...nodeIds.map((id) => heroLayout.positions[id].x + radiusOf(id)),
-)
-// The share of the hero drawing's width right of its rightmost circle, so the
-// hero can line that circle up with the nav's right edge.
-export const heroRightRoom = 1 - rightmostRim / heroLayout.width

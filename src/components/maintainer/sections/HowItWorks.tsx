@@ -189,7 +189,7 @@ export const HowItWorks = () => {
     >
       <div className="container">
         <div className="eyebrow" style={{ marginBottom: 18 }}>
-          THE SOLUTION
+          The solution
         </div>
         <h2
           className="t-display-lg"

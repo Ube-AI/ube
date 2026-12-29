@@ -112,7 +112,7 @@
     gap: 0.36em;
   }
   /* Centring the tile on the line box also centres it on the cap height
-     (Inter at a 1.12 line height), and on a two-line sentence centres it
+     (Host Grotesk at a 1.12 line height), and on a two-line sentence centres it
      between the first cap line and the last baseline. */
   .gap-row {
     display: grid;
@@ -120,7 +120,7 @@
     column-gap: var(--gap-col);
     align-items: center;
   }
-  /* Wraps (balanced) only if a fallback font runs wider than Inter. */
+  /* Wraps (balanced) only if a fallback font runs wider than Host Grotesk. */
   .gap-line {
     text-wrap: balance;
   }
@@ -161,8 +161,8 @@
     width: 0.46em;
     height: 0.24em;
     box-sizing: border-box;
-    border-left: var(--t) solid var(--accent-2);
-    border-bottom: var(--t) solid var(--accent-2);
+    border-left: var(--t) solid var(--accent);
+    border-bottom: var(--t) solid var(--accent);
     transform: translate(-50%, -50%) translateY(-0.07em) rotate(-45deg);
   }
 
@@ -219,7 +219,7 @@
   }
 
   /* The strike is a background bar, not text-decoration, so it can be
-     erased by animating its size. Sits at Inter's x-height middle. */
+     erased by animating its size. Sits at Host Grotesk's x-height middle. */
   .gap-strike {
     --strike-w: 0.07em;
     background-image: linear-gradient(var(--body), var(--body));

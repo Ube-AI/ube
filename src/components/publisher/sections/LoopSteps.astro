@@ -1,0 +1,26 @@
+---
+import CreateMockup from "@/components/publisher/mockups/loop/CreateMockup.astro"
+import LaunchMockup from "@/components/publisher/mockups/loop/LaunchMockup.astro"
+import LearnMockup from "@/components/publisher/mockups/loop/LearnMockup.astro"
+import UnderstandMockup from "@/components/publisher/mockups/loop/UnderstandMockup.astro"
+import LoopStep from "@/components/publisher/sections/LoopStep.astro"
+import { type LoopStep as Step, loopSteps } from "@/data/loop-steps"
+
+const mockups: Record<Step["id"], typeof UnderstandMockup> = {
+  understand: UnderstandMockup,
+  create: CreateMockup,
+  launch: LaunchMockup,
+  learn: LearnMockup,
+}
+---
+
+{
+  loopSteps.map((step, index) => {
+    const Mockup = mockups[step.id]
+    return (
+      <LoopStep step={step} flip={index % 2 === 1}>
+        <Mockup />
+      </LoopStep>
+    )
+  })
+}

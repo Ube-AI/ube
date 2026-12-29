@@ -1,0 +1,212 @@
+---
+import type { IntegrationLogoKey } from "@/lib/integration-logos"
+import { Logo } from "@/lib/logo"
+import mock from "./loop-mockup.module.css"
+
+type Campaign = {
+  logo: IntegrationLogoKey
+  network: string
+  placement: string
+  status: string
+  tone: "success" | "warning"
+}
+
+const campaigns: Campaign[] = [
+  {
+    logo: "meta",
+    network: "Meta Ads",
+    placement: "Feeds, Stories, Reels",
+    status: "Running",
+    tone: "success",
+  },
+  {
+    logo: "googleAds",
+    network: "Google Ads",
+    placement: "App campaigns",
+    status: "Running",
+    tone: "success",
+  },
+  {
+    logo: "tiktok",
+    network: "TikTok Ads",
+    placement: "For You feed",
+    status: "Needs you",
+    tone: "warning",
+  },
+]
+---
+
+<div class={mock["card"]}>
+  <p class:list={[mock["title"], "campaigns-title"]}>Where to run</p>
+  {
+    campaigns.map((campaign) => (
+      <div class="campaign">
+        <span class="network">
+          <Logo name={campaign.logo} size={22} />
+          <b>{campaign.network}</b>
+        </span>
+        <span class={mock["meta"]}>{campaign.placement}</span>
+        <span class:list={[mock["chip"], mock[campaign.tone]]}>
+          {campaign.status}
+        </span>
+      </div>
+    ))
+  }
+</div>
+<div class={mock["card"]}>
+  <div class="notice-head">
+    <span class:list={[mock["chip"], mock["accent"]]}>
+      From Ube staff · Forest
+    </span>
+    <span class={mock["meta"]}>Today</span>
+  </div>
+  <p class:list={[mock["title"], "notice-line"]}>
+    Add a 9:16 video to Deep work sessions
+  </p>
+  <p class:list={[mock["text"], "notice-line"]}>
+    Meta is showing this campaign in Stories and Reels with a cropped square
+    video. Upload a vertical cut so those placements stop losing the bottom
+    third of the frame.
+  </p>
+</div>
+<div class="activity">
+  <div class="activity-title">Activity</div>
+  <div class="activity-row">
+    <span class="thumb"></span>
+    <div class="activity-copy">
+      <b>forest-focus.png</b>
+      <small>Ready</small>
+    </div>
+    <span class={mock["button"]}>Review</span>
+  </div>
+  <div class="activity-row">
+    <span class="thumb thumb-studio"></span>
+    <div class="activity-copy">
+      <b>PixelPal Studio</b>
+      <small class="live">Studying the ad</small>
+    </div>
+  </div>
+</div>
+
+<style>
+  .campaigns-title {
+    margin-bottom: 6px;
+  }
+  .campaign {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    font-size: 14px;
+  }
+  .campaign + .campaign {
+    border-top: 1px solid var(--hairline);
+  }
+  .network {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .network b {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .notice-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .notice-line {
+    margin-top: 24px;
+  }
+
+  /* Hangs off the stage's bottom-right corner on a wide screen. */
+  .activity {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 300px;
+    max-width: 100%;
+    margin: -10px -22px -40px auto;
+    padding: 18px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .activity-title {
+    margin: 2px 4px 4px;
+    color: var(--body);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .activity-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 4px;
+  }
+  .thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-md);
+    background: linear-gradient(160deg, #3a5f4a, var(--deep));
+  }
+  .thumb-studio {
+    background: linear-gradient(160deg, #5b4a7a, var(--deep));
+  }
+  .activity-copy {
+    min-width: 0;
+  }
+  .activity-copy b {
+    display: block;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .activity-copy small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .activity-copy .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+  }
+  .live::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: live-pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes live-pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .activity {
+      margin-top: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live::before {
+      animation: none;
+    }
+  }
+</style>

@@ -1,249 +1,83 @@
 ---
-import { ArrowRightIcon } from "@phosphor-icons/react"
-import AcquireMockup from "@/components/publisher/mockups/AcquireMockup.astro"
-import AttributeMockup from "@/components/publisher/mockups/AttributeMockup.astro"
-import CreateMockup from "@/components/publisher/mockups/CreateMockup.astro"
-import InstrumentMockup from "@/components/publisher/mockups/InstrumentMockup.astro"
-import MeasureMockup from "@/components/publisher/mockups/MeasureMockup.astro"
-import MonetizeMockup from "@/components/publisher/mockups/MonetizeMockup.astro"
-import RetainMockup from "@/components/publisher/mockups/RetainMockup.astro"
-import Term from "@/components/Term.astro"
-import type { GlossaryKey } from "@/data/glossary"
-
-// Step bodies are split into fragments so a still-jargon term (MMP,
-// SKAdNetwork) can render as an inline tap <Term> mid-sentence. Terms with a
-// readable spelled-out form are written out as plain copy instead.
-type BodyPart = string | { term: GlossaryKey; label?: string }
-type Step = {
-  num: string
-  label: string
-  title: string
-  body: BodyPart[]
-  learnMore: string
-  disabled?: boolean
-  reversed: boolean
-}
-
-const steps: Step[] = [
-  {
-    num: "01",
-    label: "Instrument",
-    reversed: true,
-    title: "Wires up analytics.",
-    body: [
-      "Software development kits (SDKs) installed, user IDs aligned across platforms, and every event labeled in plain language. The result is a clean taxonomy you can understand months from now.",
-    ],
-    learnMore: "Why annotation order matters",
-    disabled: true,
-  },
-  {
-    num: "02",
-    label: "Attribute",
-    reversed: false,
-    title: "Closes the feedback loop.",
-    body: [
-      { term: "mmp" },
-      " set up, ",
-      { term: "skadnetwork" },
-      " configured, revenue forwarded to your ad networks. The full ad → click → install → in-app event chain, working end to end.",
-    ],
-    learnMore: "How attribution works",
-    disabled: true,
-  },
-  {
-    num: "03",
-    label: "Measure",
-    reversed: true,
-    title: "Creates actionable dashboards.",
-    body: [
-      "7-day retention, customer acquisition cost (CAC), lifetime value (LTV), funnel drop-offs, all readable in plain language. Internal users filtered out by default. The numbers you see are simple and actionable.",
-    ],
-    learnMore: "Picking metrics that matter",
-    disabled: true,
-  },
-  {
-    num: "04",
-    label: "Create",
-    reversed: false,
-    title: "Films creatives. Launches campaigns.",
-    body: [
-      "Ube continuously looks for timely ways to market your app. When it finds one, you receive a brief you can edit and approve in seconds. Ube then generates or commissions the creative and launches the campaign automatically.",
-    ],
-    learnMore: "How creative production works",
-    disabled: true,
-  },
-  {
-    num: "05",
-    label: "Acquire",
-    reversed: true,
-    title: "Finds the ads that work.",
-    body: [
-      "Runs approved creatives across Meta, Google, Reddit, and TikTok, then shifts budget toward the combination with the best customer acquisition cost.",
-    ],
-    learnMore: "How Ube tunes campaigns",
-    disabled: true,
-  },
-  {
-    num: "06",
-    label: "Retain",
-    reversed: false,
-    title: "Spots drop-offs. Tests fixes.",
-    body: [
-      "Reads your funnel, proposes an A/B test, ships it through Firebase Remote Config, calls the winner once it's statistically conclusive.",
-    ],
-    learnMore: "How we run A/B tests",
-    disabled: true,
-  },
-  {
-    num: "07",
-    label: "Monetize",
-    reversed: true,
-    title: "Optimizes pricing.",
-    body: [
-      "Tests price points and trial lengths via RevenueCat. Ad formats and placements via AdMob. Helps you monetize effectively without hurting retention.",
-    ],
-    learnMore: "When monetization matters",
-    disabled: true,
-  },
-]
+import SectionHeading from "@/components/publisher/sections/SectionHeading.astro"
+import { loopSteps } from "@/data/loop-steps"
 ---
 
-<section class="section loop-section" id="loop">
+<section class="section-tall loop-overview" id="loop">
   <div class="container">
-    <div class="eyebrow">The solution</div>
-    <h2 class="t-display-lg publisher-section-title">
-      Measure, iterate, then scale to millions.
-    </h2>
-    <p class="t-body-md body publisher-section-copy">
-      Seven steps from the v1 release to establishing recurring revenue.
-      The agentic loop runs daily to generate insights and recommendations.
-    </p>
-    <div class="publisher-steps">
+    <SectionHeading
+      eyebrow="How Ube works"
+      title="One loop that grows your app, and gets smarter every time it turns."
+      lede="Ube learns who your customers are, makes the ads, runs them where they work, and reads what came back. Then it starts again with better answers."
+    />
+    <ol class="loop-list">
       {
-        steps.map((step) => (
-          <article class={`card-band step-band ${step.reversed ? "reversed" : "normal"}`}>
-            {!step.reversed && (
-              <div class="step-visual">
-                {step.num === "01" && <InstrumentMockup />}
-                {step.num === "02" && <AttributeMockup />}
-                {step.num === "03" && <MeasureMockup />}
-                {step.num === "04" && <CreateMockup />}
-                {step.num === "05" && <AcquireMockup />}
-                {step.num === "06" && <RetainMockup />}
-                {step.num === "07" && <MonetizeMockup />}
-              </div>
-            )}
-            <div class="step-copy">
-              <div class="step-kicker">
-                <span class="step-num">{step.num}</span>
-                <span class="eyebrow">{step.label}</span>
-              </div>
-              <h3 class="t-display-md ink">{step.title}</h3>
-              <p class="t-body-md body">
-                {
-                  step.body.map((part) =>
-                    typeof part === "string" ? (
-                      part
-                    ) : (
-                      <Term term={part.term} label={part.label} />
-                    ),
-                  )
-                }
-              </p>
-              {!step.disabled && (
-                <button
-                  type="button"
-                  class="inline-link"
-                  data-loop-step={`${step.num}-${step.label.toLowerCase()}`}
-                  data-loop-title={step.label}
-                >
-                  {step.learnMore}
-                  <ArrowRightIcon size={12} aria-hidden="true" />
-                </button>
-              )}
+        loopSteps.map(({ num, label, summary }) => (
+          <li>
+            <span class="loop-num" aria-hidden="true">{num}</span>
+            <div>
+              <h3>
+                <em>{label}</em> {summary.rest}
+              </h3>
+              <p>{summary.body}</p>
             </div>
-            {step.reversed && (
-              <div class="step-visual">
-                {step.num === "01" && <InstrumentMockup />}
-                {step.num === "02" && <AttributeMockup />}
-                {step.num === "03" && <MeasureMockup />}
-                {step.num === "04" && <CreateMockup />}
-                {step.num === "05" && <AcquireMockup />}
-                {step.num === "06" && <RetainMockup />}
-                {step.num === "07" && <MonetizeMockup />}
-              </div>
-            )}
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>
 
-<script src="./loop.client.ts"></script>
-
 <style>
-  .loop-section {
-    background: var(--canvas-soft);
-    border-block: 1px solid var(--hairline-soft);
+  .loop-overview {
+    background: var(--deep);
   }
-  .publisher-section-title {
-    margin: 18px 0 0;
-    max-width: 840px;
+  .loop-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 28px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .publisher-section-copy {
-    margin: 24px 0 0;
-    max-width: 640px;
-    line-height: 1.65;
-  }
-  .publisher-steps {
-    margin-top: 64px;
+  .loop-list li {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 10px;
+    padding-block: 22px;
+    border-block: 1px solid var(--hairline);
   }
-  .step-band {
-    display: grid;
-    gap: 64px;
-    align-items: center;
+  .loop-num {
+    color: var(--muted);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
   }
-  .step-band.reversed {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.006em;
   }
-  .step-band.normal {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  em {
+    color: var(--accent);
+    font-style: normal;
   }
-  .step-copy {
-    min-width: 0;
-  }
-  .step-visual {
-    min-width: 0;
-  }
-  .step-kicker {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .step-copy h3 {
-    margin-bottom: 20px;
-    line-height: 1.15;
-  }
-  .step-copy p {
-    margin: 0 0 22px;
-    line-height: 1.65;
+  p {
+    margin: 6px 0 0;
+    color: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
   }
   @media (max-width: 1024px) {
-    .step-band.reversed,
-    .step-band.normal {
-      grid-template-columns: 1fr;
-      gap: 36px;
+    .loop-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .step-visual {
-      order: 2;
-    }
-    .step-copy {
-      order: 1;
+  }
+  @media (max-width: 560px) {
+    .loop-list {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

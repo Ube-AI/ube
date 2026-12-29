@@ -5,9 +5,9 @@ const ctaButtons = document.querySelectorAll<HTMLButtonElement>(
 )
 
 for (const btn of ctaButtons) {
-  // The attribute value is the typed `source` prop FinalCta.astro renders.
-  const source = (btn.dataset["publisherFinalCta"] ||
-    "home_final_cta") as ModalSource
+  // The attribute value is the typed source FinalCta.astro and
+  // HomeFinalCta.astro render.
+  const source = btn.dataset["publisherFinalCta"] as ModalSource
   btn.addEventListener("click", () => {
     openRequestAccess(source)
   })

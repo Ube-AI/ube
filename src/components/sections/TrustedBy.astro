@@ -26,6 +26,14 @@ import pixelQuest from "@/assets/customers/pixel-quest.webp"
 import trink from "@/assets/customers/trink.webp"
 import wordPlay from "@/assets/customers/word-play.webp"
 
+export interface Props {
+  // The homepage's slimmer band: smaller icons on the page background.
+  compact?: boolean
+}
+
+const { compact = false } = Astro.props
+const iconSize = compact ? 56 : 88
+
 type TrustedApp = { src: ImageMetadata; name: string }
 
 const TRUSTED_APPS: TrustedApp[] = [
@@ -54,12 +62,14 @@ for (let i = 0; i < halfRepeats; i++) half.push(...TRUSTED_APPS)
 const sequence: TrustedApp[] = [...half, ...half]
 ---
 
-<section class="trusted-band" aria-label="Apps using Ube in production">
-  <div class="trusted-band-grid" aria-hidden="true"></div>
-  <div class="container trusted-label-row">
+<section
+  class:list={["trusted-band", { compact }]}
+  aria-label="Apps using Ube in production"
+>
+  <div class="container">
     <span class="trusted-label">Trusted in production by:</span>
   </div>
-  <div class="trusted-marquee trusted-marquee-layered">
+  <div class="trusted-marquee">
     <div class="trusted-track">
       {
         sequence.map((app) => (
@@ -67,8 +77,8 @@ const sequence: TrustedApp[] = [...half, ...half]
             <Image
               src={app.src}
               alt={app.name}
-              width={88}
-              height={88}
+              width={iconSize}
+              height={iconSize}
               densities={[2, 3]}
               loading="lazy"
               draggable={false}
@@ -81,22 +91,9 @@ const sequence: TrustedApp[] = [...half, ...half]
 </section>
 
 <style>
-  /* Lift the label row and marquee above the absolutely-positioned grid
-     backdrop (`.trusted-band-grid`). */
-  .trusted-label-row {
-    position: relative;
-    z-index: 1;
-  }
-  .trusted-marquee-layered {
-    position: relative;
-    z-index: 1;
-  }
-
   /* Trusted-in-production marquee (expo.dev-style social proof row).
      No top/bottom borders: the band is already set off by its lighter
-     --canvas-soft surface and the dotted-grid fade. A --hairline-soft border
-     is darker than --canvas, so against a same-tone (--canvas-soft) neighbor
-     it reads as an ugly black line — let background contrast do the work. */
+     --canvas-soft surface. */
   .trusted-band {
     position: relative;
     padding: 80px 0 104px;
@@ -104,41 +101,13 @@ const sequence: TrustedApp[] = [...half, ...half]
     overflow: hidden;
     isolation: isolate;
   }
-  .trusted-band-grid {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(
-      rgba(255, 255, 255, 0.28) 1.2px,
-      transparent 1.6px
-    );
-    background-size: 22px 22px;
-    background-position: 0 0;
-    opacity: 1;
-    pointer-events: none;
-    z-index: 0;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 18%,
-      #000 82%,
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 18%,
-      #000 82%,
-      transparent 100%
-    );
-  }
   .trusted-label {
     display: inline-block;
     color: var(--ink);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 1.4px;
-    text-transform: uppercase;
     margin: 0 0 44px 0;
     padding: 8px 18px;
     background: var(--canvas-soft);
@@ -242,9 +211,6 @@ const sequence: TrustedApp[] = [...half, ...half]
       gap: 20px;
       animation-duration: 42s;
     }
-    .trusted-band-grid {
-      background-size: 20px 20px;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .trusted-track {
@@ -259,6 +225,47 @@ const sequence: TrustedApp[] = [...half, ...half]
       font-size: 10px;
       padding: 6px 14px;
       margin-bottom: 28px;
+    }
+  }
+
+  /* The homepage's band. Last, so it wins over the sizes above. */
+  .compact {
+    padding: 40px 0 48px;
+    background: var(--canvas);
+    border-block: 1px solid var(--hairline);
+  }
+  .compact .trusted-label {
+    margin: 0 0 24px;
+    padding: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .compact .trusted-track {
+    gap: 24px;
+    animation-duration: 96s;
+  }
+  .compact .trusted-icon {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 13px;
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+  @media (max-width: 520px) {
+    .compact .trusted-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .compact .trusted-track {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      width: max-content;
     }
   }
 </style>
