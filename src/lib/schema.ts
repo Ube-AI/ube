@@ -195,8 +195,8 @@ export const buildUbeSchema = (
     creator: { "@id": ids.orgId },
     featureList: [
       "Audits and instruments mobile apps with analytics and attribution SDKs",
-      // The growth tools Ube works with. Keep it in step with the list in
-      // public/llms.txt.
+      // Every growth tool the site names, all on the homepage's integrations
+      // map. Keep it in step with the list in public/llms.txt.
       "Works with Firebase, Amplitude, PostHog, Clarity, RevenueCat, AppsFlyer, AdMob, Google Ads, Meta Ads, TikTok Ads, App Store Connect, Google Play, GitHub, Creatify, and Sett",
       "Sets up dashboards, MMP imports, SKAdNetwork schema, and event forwarding",
       "Creates and tests ad creatives across paid acquisition channels",

@@ -12,8 +12,7 @@
        `.fade-in`, `.coming-soon`, `.tooltip`, `.diff-*`, form fields)
      - modal chrome consumed by `src/lib/modal.tsx`
        (`.modal-backdrop`, `.modal-panel`, `.modal-close`)
-     - shared mockup chrome (`.mockup-chrome`, `.mockup-header`)
-       used by every product mockup
+     - shared mockup chrome (`.mockup-chrome`) used by the Maintainer mockups
      - the legal-page prose typography system used by the legal pages and
        /bot */
 
@@ -1018,18 +1017,6 @@ dialog.modal-backdrop::backdrop {
   border-radius: var(--r-xl);
   overflow: hidden;
   position: relative;
-}
-.mockup-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--hairline);
-  background: linear-gradient(
-    180deg,
-    var(--surface-elevated),
-    var(--surface-card)
-  );
 }
 @media (max-width: 640px) {
   .mockup-chrome .mono {

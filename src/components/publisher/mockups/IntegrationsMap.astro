@@ -40,10 +40,10 @@ const WORD_SIZE = 30
 const WORD_HALF_WIDTH = WORD_SIZE * 0.9
 const WORD_BASELINE = 0.36
 const BRACKET_HEIGHT = 0.88
-// The size of a tool's logo inside its circle.
+// The size of a tool's logo inside its circle, unless its mark sets its own.
 const MARK_SIZE = 22
-// Four times the size a mark is drawn.
-const MARK_IMAGE_WIDTH = MARK_SIZE * 4
+// An image mark is loaded at four times the size it is drawn.
+const MARK_IMAGE_SCALE = 4
 
 const markId = (tool: ToolId) => `imap-mark-${tool}`
 const arrowId = (kind: LinkKind) => `imap-${kind}-arrow`
@@ -145,14 +145,16 @@ const { width, height, positions } = heroLayout
 const nodes = tools.map((tool) => {
   const { x, y } = roundPoint(positions[tool.id])
   const r = radiusOf(tool.id)
+  const size = marks[tool.id].size ?? MARK_SIZE
   return {
     ...tool,
     x,
     y,
     r,
     mark: {
-      x: toTenth(x - MARK_SIZE / 2),
-      y: toTenth(y - MARK_SIZE / 2),
+      x: toTenth(x - size / 2),
+      y: toTenth(y - size / 2),
+      size,
     },
     dot: { x: toTenth(x + r - 7), y: toTenth(y - r + 7) },
   }
@@ -209,10 +211,10 @@ const arrivals = lines.flatMap((line) =>
   line.flows.flatMap((flow) => (flow.lands === "ube" ? [] : [flow.arrival])),
 )
 
-async function markImage(image: ImageMetadata) {
+async function markImage(image: ImageMetadata, size: number) {
   const { src } = await getImage({
     src: image,
-    width: MARK_IMAGE_WIDTH,
+    width: size * MARK_IMAGE_SCALE,
     format: "webp",
   })
   return { src, width: image.width, height: image.height }
@@ -224,7 +226,7 @@ const symbols = await Promise.all(
       ? {
           kind: "image" as const,
           id: markId(tool.id),
-          image: await markImage(mark.image),
+          image: await markImage(mark.image, mark.size ?? MARK_SIZE),
         }
       : {
           kind: "paths" as const,
@@ -444,8 +446,8 @@ const bracketOuter = bracketInner + 5
             href={href(markId(node.id))}
             x={node.mark.x}
             y={node.mark.y}
-            width={MARK_SIZE}
-            height={MARK_SIZE}
+            width={node.mark.size}
+            height={node.mark.size}
           />
           <circle class="imap-dot" cx={node.dot.x} cy={node.dot.y} r="5" />
         </g>

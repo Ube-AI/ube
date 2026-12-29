@@ -24,7 +24,7 @@ const setting = (name: string, fallback: number) => {
 const SEED = setting("SEED", 7)
 const RUNS = setting("RUNS", 24)
 // Space wanted between two circles; closer tools cost more.
-const GAP = setting("GAP", 82)
+const GAP = setting("GAP", 62)
 
 const STEPS = 60000
 const SEGMENTS = 12
