@@ -86,7 +86,6 @@ export const IntakeMockup = () => {
           style={{
             fontSize: 11,
             color: "var(--ink)",
-            textTransform: "uppercase",
             letterSpacing: 0.6,
           }}
         >

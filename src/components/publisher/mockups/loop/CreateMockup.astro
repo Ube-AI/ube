@@ -1,0 +1,168 @@
+---
+import mock from "./loop-mockup.module.css"
+
+const ads = [
+  {
+    ratio: "1:1",
+    headline: "Your weekend reset starts here",
+    cta: "Try it free",
+    score: "98",
+    tint: "var(--success)",
+  },
+  {
+    ratio: "4:5",
+    headline: "Build a calmer daily rhythm",
+    cta: "Start now",
+    score: "97.5",
+    tint: "var(--accent)",
+  },
+  {
+    ratio: "1.91:1",
+    headline: "Focus for twenty minutes, then recharge",
+    cta: "Get Forest",
+    score: "96.5",
+    tint: "var(--warning)",
+  },
+]
+---
+
+<div class="brief">
+  <div>
+    <p class={mock["title"]}>New batch</p>
+    <p class={mock["text"]}>
+      Briefs Ube suggests: Lumen Coloring, Mindful Minute
+    </p>
+  </div>
+  <span class:list={[mock["button"], mock["primary"]]}>Brief a batch</span>
+</div>
+<div class="ads">
+  {
+    ads.map((ad) => (
+      <div class="ad-column">
+        <div class="ad" style={`--ad-tint: ${ad.tint}`}>
+          <span class="ad-ratio">{ad.ratio}</span>
+          <span class="ad-app">Forest</span>
+          <span class="ad-headline">{ad.headline}</span>
+          <span class="ad-cta">{ad.cta}</span>
+        </div>
+        <div class="score">
+          <b>{ad.score}</b>
+          <span>/100</span>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .brief {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ads {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ad-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ad {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 4 / 5;
+    padding: 14px;
+    overflow: hidden;
+    background: var(--deep);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+  }
+  .ad::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      120% 80% at 80% 0%,
+      var(--ad-tint) 0%,
+      transparent 60%
+    );
+    opacity: 0.38;
+  }
+  .ad > * {
+    position: relative;
+  }
+  .ad .ad-ratio {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--body);
+    font-size: 10px;
+  }
+  .ad-app {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ad-app::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    background: linear-gradient(160deg, #7fd17a, #2e7d4f);
+  }
+  .ad-headline {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.004em;
+  }
+  .ad-cta {
+    align-self: flex-start;
+    padding: 4px 8px;
+    border-radius: var(--r-md);
+    background: var(--cta-fill);
+    color: var(--cta-text);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .score {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .score b {
+    color: var(--success);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.004em;
+  }
+  .score span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .ads {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ad-column:nth-child(3) {
+      display: none;
+    }
+  }
+</style>

@@ -1,12 +1,12 @@
-// The first 11 tools and their links come from ube-platform's attribution
-// graph, in its order, without BigQuery and Amplitude: PostHog takes
-// Amplitude's link to Ube, and Amplitude's handoffs are left out. TikTok Ads
-// and Clarity come from the site's own copy.
+// The first 12 tools and their links come from ube-platform's attribution
+// graph, in its order, without BigQuery. TikTok Ads, Clarity, Creatify and
+// Sett come from the site's own copy.
 export const tools = [
   { id: "ube_sdk", label: "Ube Attribution SDK" },
   { id: "revenuecat", label: "RevenueCat" },
   { id: "firebase", label: "Firebase" },
   { id: "appsflyer", label: "AppsFlyer" },
+  { id: "amplitude", label: "Amplitude" },
   { id: "posthog", label: "PostHog" },
   { id: "app_store_connect", label: "App Store Connect" },
   { id: "google_play", label: "Google Play" },
@@ -16,6 +16,8 @@ export const tools = [
   { id: "google_ads", label: "Google Ads" },
   { id: "tiktok_ads", label: "TikTok Ads" },
   { id: "clarity", label: "Clarity" },
+  { id: "creatify", label: "Creatify" },
+  { id: "sett", label: "Sett" },
 ] as const satisfies readonly { id: string; label: string }[]
 
 export type ToolId = (typeof tools)[number]["id"]
@@ -28,18 +30,21 @@ export type Point = { x: number; y: number }
 export const HUB_RADIUS = 56
 const TOOL_RADIUS = 26
 
-// Links to Ube; a two-way link is one Ube also writes to. TikTok Ads comes
+// Links to Ube; a two-way link is one Ube also writes to. The last three come
 // from the site's own copy.
 export const spines: Spine[] = [
   { source: "revenuecat", label: "Revenue" },
   { source: "firebase", label: "Analytics" },
   { source: "appsflyer", label: "Attribution" },
+  { source: "amplitude", label: "Events" },
   { source: "posthog", label: "Events" },
   { source: "admob", label: "Ad revenue" },
   { source: "github", label: "Source" },
   { source: "meta_ads", label: "Campaigns & metrics", twoWay: true },
   { source: "google_ads", label: "Campaigns & metrics", twoWay: true },
   { source: "tiktok_ads", label: "Campaigns & metrics", twoWay: true },
+  { source: "creatify", label: "Ad creatives" },
+  { source: "sett", label: "Ad creatives" },
 ]
 
 // Links between tools, set up in a vendor's dashboard or wired by the Ube
@@ -47,12 +52,14 @@ export const spines: Spine[] = [
 export const handoffs: Handoff[] = [
   { source: "ube_sdk", target: "appsflyer" },
   { source: "ube_sdk", target: "firebase" },
+  { source: "revenuecat", target: "amplitude" },
   { source: "revenuecat", target: "posthog" },
   { source: "app_store_connect", target: "revenuecat" },
   { source: "google_play", target: "firebase" },
   { source: "google_play", target: "google_ads" },
   { source: "revenuecat", target: "firebase" },
   { source: "revenuecat", target: "appsflyer" },
+  { source: "appsflyer", target: "amplitude" },
   { source: "appsflyer", target: "meta_ads" },
   { source: "appsflyer", target: "google_ads" },
   { source: "appsflyer", target: "admob" },
@@ -161,20 +168,23 @@ export const heroLayout = {
   width: 520,
   height: 650,
   positions: {
-    ube: { x: 252, y: 323.3 },
-    ube_sdk: { x: 81.4, y: 582.5 },
-    revenuecat: { x: 468.2, y: 202 },
-    firebase: { x: 480.6, y: 567.4 },
-    appsflyer: { x: 44.9, y: 151.9 },
-    posthog: { x: 396.3, y: 323.9 },
-    app_store_connect: { x: 420.2, y: 76.9 },
-    google_play: { x: 321.8, y: 549.7 },
-    admob: { x: 157, y: 382.1 },
-    github: { x: 301.1, y: 174.5 },
-    meta_ads: { x: 168.2, y: 165.7 },
-    google_ads: { x: 203.5, y: 526.8 },
-    tiktok_ads: { x: 234.1, y: 45.7 },
-    clarity: { x: 32, y: 333 },
+    ube: { x: 268, y: 333 },
+    ube_sdk: { x: 103, y: 588 },
+    revenuecat: { x: 487.1, y: 128.2 },
+    firebase: { x: 488, y: 581.6 },
+    appsflyer: { x: 32, y: 147.3 },
+    amplitude: { x: 297.2, y: 127.3 },
+    posthog: { x: 409.7, y: 243.7 },
+    app_store_connect: { x: 409.4, y: 43.7 },
+    google_play: { x: 342.1, y: 588 },
+    admob: { x: 216.8, y: 489.2 },
+    github: { x: 398.3, y: 356.3 },
+    meta_ads: { x: 154.4, y: 335.6 },
+    google_ads: { x: 228.3, y: 580.8 },
+    tiktok_ads: { x: 128.7, y: 208.4 },
+    clarity: { x: 75.9, y: 453.1 },
+    creatify: { x: 342.3, y: 456.9 },
+    sett: { x: 218.9, y: 200.3 },
   },
 } as const satisfies {
   width: number
@@ -183,9 +193,3 @@ export const heroLayout = {
 }
 
 export const nodeIds: NodeId[] = ["ube", ...tools.map((tool) => tool.id)]
-const rightmostRim = Math.max(
-  ...nodeIds.map((id) => heroLayout.positions[id].x + radiusOf(id)),
-)
-// The share of the hero drawing's width right of its rightmost circle, so the
-// hero can line that circle up with the nav's right edge.
-export const heroRightRoom = 1 - rightmostRim / heroLayout.width

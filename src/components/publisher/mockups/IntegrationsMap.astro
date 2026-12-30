@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro"
 import { getImage } from "astro:assets"
+import WordmarkOutlines from "@/components/WordmarkOutlines.astro"
 import {
   arrowSize,
   HUB_RADIUS,
@@ -33,17 +34,12 @@ const RING_RISE_SECONDS = 0.3 * SLOWDOWN
 const RING_FADE_SECONDS = 1.1 * SLOWDOWN
 const RING_PEAK = 0.4
 const RIDER_FADE_SECONDS = 0.15 * SLOWDOWN
-// Wordmark.astro's proportions at its default 30px: brackets 5px wide and
-// 0.88em tall, 3px clear of a word about 1.8em wide, the baseline 0.36em below
-// the centre.
+// The hub's [ube], the same size as in the nav.
 const WORD_SIZE = 30
-const WORD_HALF_WIDTH = WORD_SIZE * 0.9
-const WORD_BASELINE = 0.36
-const BRACKET_HEIGHT = 0.88
-// The size of a tool's logo inside its circle.
+// The size of a tool's logo inside its circle, unless its mark sets its own.
 const MARK_SIZE = 22
-// Four times the size a mark is drawn.
-const MARK_IMAGE_WIDTH = MARK_SIZE * 4
+// An image mark is loaded at four times the size it is drawn.
+const MARK_IMAGE_SCALE = 4
 
 const markId = (tool: ToolId) => `imap-mark-${tool}`
 const arrowId = (kind: LinkKind) => `imap-${kind}-arrow`
@@ -145,14 +141,16 @@ const { width, height, positions } = heroLayout
 const nodes = tools.map((tool) => {
   const { x, y } = roundPoint(positions[tool.id])
   const r = radiusOf(tool.id)
+  const size = marks[tool.id].size ?? MARK_SIZE
   return {
     ...tool,
     x,
     y,
     r,
     mark: {
-      x: toTenth(x - MARK_SIZE / 2),
-      y: toTenth(y - MARK_SIZE / 2),
+      x: toTenth(x - size / 2),
+      y: toTenth(y - size / 2),
+      size,
     },
     dot: { x: toTenth(x + r - 7), y: toTenth(y - r + 7) },
   }
@@ -209,10 +207,10 @@ const arrivals = lines.flatMap((line) =>
   line.flows.flatMap((flow) => (flow.lands === "ube" ? [] : [flow.arrival])),
 )
 
-async function markImage(image: ImageMetadata) {
+async function markImage(image: ImageMetadata, size: number) {
   const { src } = await getImage({
     src: image,
-    width: MARK_IMAGE_WIDTH,
+    width: size * MARK_IMAGE_SCALE,
     format: "webp",
   })
   return { src, width: image.width, height: image.height }
@@ -224,7 +222,7 @@ const symbols = await Promise.all(
       ? {
           kind: "image" as const,
           id: markId(tool.id),
-          image: await markImage(mark.image),
+          image: await markImage(mark.image, mark.size ?? MARK_SIZE),
         }
       : {
           kind: "paths" as const,
@@ -244,10 +242,6 @@ const spineNames = spines
     return `${tool} (${carries}${spine.twoWay ? ", both ways" : ""})`
   })
   .join(", ")
-const bracketBottom = toTenth((BRACKET_HEIGHT * WORD_SIZE) / 2)
-const bracketTop = -bracketBottom
-const bracketInner = WORD_HALF_WIDTH + 3
-const bracketOuter = bracketInner + 5
 ---
 
 <div
@@ -444,8 +438,8 @@ const bracketOuter = bracketInner + 5
             href={href(markId(node.id))}
             x={node.mark.x}
             y={node.mark.y}
-            width={MARK_SIZE}
-            height={MARK_SIZE}
+            width={node.mark.size}
+            height={node.mark.size}
           />
           <circle class="imap-dot" cx={node.dot.x} cy={node.dot.y} r="5" />
         </g>
@@ -454,21 +448,7 @@ const bracketOuter = bracketInner + 5
 
     <g transform={`translate(${hub.x} ${hub.y})`}>
       <circle class="imap-hub-core" r={HUB_RADIUS} />
-      <path
-        class="imap-hub-bracket"
-        d={`M ${-bracketInner} ${bracketTop} H ${-bracketOuter} V ${bracketBottom} H ${-bracketInner}`}
-      />
-      <text
-        class="imap-hub-word"
-        y={toTenth(WORD_SIZE * WORD_BASELINE)}
-        font-size={WORD_SIZE}
-      >
-        ube
-      </text>
-      <path
-        class="imap-hub-bracket"
-        d={`M ${bracketInner} ${bracketTop} H ${bracketOuter} V ${bracketBottom} H ${bracketInner}`}
-      />
+      <WordmarkOutlines size={WORD_SIZE} x={0} y={0} />
     </g>
   </svg>
 
@@ -576,42 +556,31 @@ const bracketOuter = bracketInner + 5
     stroke-width: 2;
   }
   .imap-hub-core {
-    fill: #18181c;
+    fill: var(--deep);
     stroke: var(--accent-hover);
     stroke-width: 1.5;
-  }
-  .imap-hub-word {
-    fill: var(--ink);
-    font-family: var(--font-sans);
-    font-weight: 600;
-    text-anchor: middle;
-  }
-  .imap-hub-bracket {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.5;
   }
 
   .imap-legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px 16px;
+    gap: 6px 18px;
     /* The layout keeps room below the lowest tools (BOTTOM_ROOM in
        scripts/layout-integrations-map.ts), so the legend sits close. */
     margin: 8px 0 0;
     padding: 0;
     list-style: none;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.88px;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
   }
   .imap-legend li {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
   }
   .imap-legend-dot {
     width: 6px;

@@ -15,7 +15,7 @@ import { FOUNDERS } from "@/data/founders"
 ---
 
 <section class="about-hero" id="top">
-  <div class="about-hero-grid" aria-hidden="true"></div>
+  <div class="about-hero-glow" aria-hidden="true"></div>
   <div class="container about-hero-inner">
     <div class="eyebrow about-hero-eyebrow">Our mission</div>
     <div class="about-hero-body">
@@ -82,20 +82,16 @@ import { FOUNDERS } from "@/data/founders"
     border-bottom: 1px solid var(--hairline-soft);
   }
 
-  /* Same 32px dot grid as the home and pricing heroes, pooled behind the
-     mission instead of the page top, over one faint ube glow. */
-  .about-hero-grid {
+  /* One faint accent glow pooled behind the mission. */
+  .about-hero-glow {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background:
-      radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) 0 0 /
-        32px 32px,
-      radial-gradient(
-        ellipse 45% 55% at 26% 62%,
-        color-mix(in oklab, var(--accent) 14%, transparent),
-        transparent 70%
-      );
+    background: radial-gradient(
+      ellipse 45% 55% at 26% 62%,
+      color-mix(in oklab, var(--accent) 14%, transparent),
+      transparent 70%
+    );
     opacity: 0.7;
     mask-image: radial-gradient(
       ellipse 80% 75% at 30% 60%,
@@ -148,12 +144,12 @@ import { FOUNDERS } from "@/data/founders"
     white-space: nowrap;
   }
   /* Built exactly like Wordmark.astro's brackets (open box, square corners),
-     scaled in em. The top meets the cap height of "D"; the bottom drops to
-     the descender of the "g" so the frame holds all three lines. */
+     scaled in em. They reach above the cap height of "D" and below the
+     descender of the "g", as they do in the logo. */
   .mission-bracket {
     flex: none;
     width: 0.17em;
-    margin-block: 0.13em -0.1em;
+    margin-block: -0.06em -0.24em;
     border: max(3px, 0.055em) solid var(--accent);
   }
   .mission-bracket-l {
@@ -190,7 +186,7 @@ import { FOUNDERS } from "@/data/founders"
       background 160ms ease-out;
   }
   .about-byline:hover {
-    border-color: #3a3a48;
+    border-color: var(--hairline-hover);
     background: rgba(255, 255, 255, 0.04);
   }
   .about-byline-faces {
@@ -223,11 +219,10 @@ import { FOUNDERS } from "@/data/founders"
     white-space: nowrap;
   }
   .about-byline-role {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.88px;
-    text-transform: uppercase;
     color: var(--muted);
   }
 

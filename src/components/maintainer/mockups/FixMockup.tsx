@@ -25,7 +25,6 @@ export const FixMockup = () => (
         style={{
           fontSize: 11,
           color: "var(--ink)",
-          textTransform: "uppercase",
           letterSpacing: 0.6,
         }}
       >
@@ -54,7 +53,6 @@ export const FixMockup = () => (
             style={{
               fontSize: 9.5,
               color: "var(--muted)",
-              textTransform: "uppercase",
               letterSpacing: 0.6,
             }}
           >
@@ -68,8 +66,7 @@ export const FixMockup = () => (
               gap: 5,
               fontSize: 9.5,
               color: "var(--error)",
-              fontFamily: "var(--font-mono)",
-              textTransform: "uppercase",
+              fontFamily: "var(--font-sans)",
               letterSpacing: 0.6,
             }}
           >
@@ -300,7 +297,6 @@ export const FixMockup = () => (
             style={{
               fontSize: 10.5,
               color: "var(--muted)",
-              textTransform: "uppercase",
               letterSpacing: 0.6,
             }}
           >

@@ -6,26 +6,24 @@
 // dev-only imports under `import.meta.env.DEV` branches).
 //
 // What lives here: the `useTweaks` hook + the CSS-variable side effects
-// that translate tweak values into `:root` custom properties and the
-// `data-accent-mode` body attribute. These side effects are what give the
-// in-page panel its live preview.
+// that translate tweak values into `:root` custom properties. These side
+// effects are what give the in-page panel its live preview.
 //
 // Production note: the production code path never instantiates this
-// component, so production reads its initial accent / cardTone /
-// accentStrategy from the inline `<style>` block in
+// component, so production reads its initial accent / cardTone from the
+// inline `<style>` block in
 // `src/pages/index.astro` (also derived from `TWEAK_DEFAULTS`). Spec 0009
 // will wire the EDITMODE writeback so panel mutations persist to source.
 import React from "react"
 
 import {
-  type AccentStrategy,
   type AccentValue,
   type CardTone,
   type HeroCopy,
   type HeroVariant,
   TWEAK_DEFAULTS,
 } from "@/data/tweak-defaults"
-import { CARD_TONES, getUbe } from "@/lib/palette"
+import { getAccentShades, getCardTone } from "@/lib/palette"
 import { UbeHuePicker } from "./tweaks-config"
 import {
   TweakRadio,
@@ -38,14 +36,11 @@ import {
 export const TweaksPanelMount = () => {
   const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS)
 
-  // Apply accent from the chosen ube swatch — use its sampled L/C/H so the
-  // picker actually changes the brand color, not just its hue angle.
+  // Apply the chosen swatch's accent shades.
   React.useEffect(() => {
-    const u = getUbe(tweaks.accent)
-    const accent = `oklch(${u.L} ${u.C} ${u.H})`
-    const accentHover = `oklch(${Math.min(0.72, u.L + 0.1)} ${u.C} ${u.H})`
-    const accentSoft = `oklch(${Math.max(0.18, u.L - 0.26)} ${Math.max(0.06, u.C - 0.08)} ${u.H})`
-    const accentTint = `oklch(${u.L} ${u.C} ${u.H} / 0.14)`
+    const { accent, accentHover, accentSoft, accentTint } = getAccentShades(
+      tweaks.accent,
+    )
     const r = document.documentElement.style
     r.setProperty("--accent", accent)
     r.setProperty("--accent-hover", accentHover)
@@ -54,32 +49,15 @@ export const TweaksPanelMount = () => {
   }, [tweaks.accent])
 
   React.useEffect(() => {
-    const t = CARD_TONES[tweaks.cardTone] || CARD_TONES["warm"]
-    if (!t) return
+    const t = getCardTone(tweaks.cardTone)
     const r = document.documentElement.style
     r.setProperty("--card-bg", t.bg)
     r.setProperty("--card-border", t.border)
   }, [tweaks.cardTone])
 
-  // A/B: "single" = purple does everything (legacy); "split" = purple kept
-  // for interactive (CTAs, links, focus, "cumbersome", impact stat) and
-  // coconut cream takes the structural marks.
-  React.useEffect(() => {
-    document.body.dataset["accentMode"] = tweaks.accentStrategy || "split"
-  }, [tweaks.accentStrategy])
-
   return (
     <TweaksPanel title="Tweaks">
       <TweakSection title="Brand">
-        <TweakRadio
-          label="Accent strategy — A/B"
-          value={tweaks.accentStrategy}
-          onChange={(v) => setTweak("accentStrategy", v as AccentStrategy)}
-          options={[
-            { value: "single", label: "Purple only" },
-            { value: "split", label: "Purple + coconut" },
-          ]}
-        />
         <UbeHuePicker
           value={tweaks.accent}
           onChange={(v) => setTweak("accent", v as AccentValue)}
@@ -112,8 +90,9 @@ export const TweaksPanelMount = () => {
           value={tweaks.cardTone}
           onChange={(v) => setTweak("cardTone", v as CardTone)}
           options={[
+            { value: "charcoal", label: "Charcoal — design system" },
             { value: "warm", label: "Warm — brown (Cursor)" },
-            { value: "neutral", label: "Neutral — charcoal" },
+            { value: "neutral", label: "Neutral — near-black" },
             { value: "slate", label: "Slate — cool blue" },
             { value: "plum", label: "Plum — violet (matches accent)" },
             { value: "forest", label: "Forest — deep green" },

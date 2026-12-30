@@ -1,180 +1,137 @@
 ---
-// TrustedBy — expo.dev-style logo marquee. Static markup; the marquee scroll
-// is pure CSS animation (see .trusted-track in styles.css), no JS required.
+// TrustedBy: the apps that use Ube, scrolling past as icon and name. Static
+// markup; the scroll is pure CSS animation, no JS required.
 //
-// The original .tsx version computed the doubled sequence inside React.useMemo;
-// here we precompute it at build time in the frontmatter — the output is
-// identical bytes.
-//
-// Logos are imported via `astro:assets` so Astro can emit width/height
+// Icons are imported via `astro:assets` so Astro can emit width/height
 // attributes (no CLS) and hash-fingerprint the files for long-term caching.
+// Each is the app's own store icon, 512px square.
+// They load eagerly, at low priority: the strip clips its overflow, so lazy
+// icons would only start loading once on screen, and scroll in blank.
 import { Image } from "astro:assets"
 import type { ImageMetadata } from "astro"
-import alorma from "@/assets/customers/alorma.webp"
 import beehive from "@/assets/customers/beehive.webp"
-import blitzRush from "@/assets/customers/blitz-rush.webp"
+import braintube from "@/assets/customers/braintube.webp"
+import dazzl from "@/assets/customers/dazzl.webp"
 import dozy from "@/assets/customers/dozy.webp"
-import erun from "@/assets/customers/erun.webp"
-import gymBuddies from "@/assets/customers/gym-buddies.webp"
-import joinUp from "@/assets/customers/join-up.webp"
-import joule from "@/assets/customers/joule.webp"
-import orienteering from "@/assets/customers/orienteering.webp"
-import paperMach from "@/assets/customers/paper-mach.webp"
-import performa from "@/assets/customers/performa.webp"
+import inspectr from "@/assets/customers/inspectr.webp"
+import lemonHealth from "@/assets/customers/lemon-health.webp"
+import nutcracker from "@/assets/customers/nutcracker.webp"
+import photoOptimizer from "@/assets/customers/photo-optimizer.webp"
+import pinTraveler from "@/assets/customers/pin-traveler.webp"
 import pixelBuddy from "@/assets/customers/pixel-buddy.webp"
-import pixelQuest from "@/assets/customers/pixel-quest.webp"
-import trink from "@/assets/customers/trink.webp"
-import wordPlay from "@/assets/customers/word-play.webp"
+
+export interface Props {
+  // The homepage's slimmer band: smaller icons on the page background.
+  compact?: boolean
+}
+
+const { compact = false } = Astro.props
+const iconSize = compact ? 56 : 72
 
 type TrustedApp = { src: ImageMetadata; name: string }
 
 const TRUSTED_APPS: TrustedApp[] = [
-  { src: alorma, name: "Alorma — Sleep Sounds" },
-  { src: beehive, name: "Beehive — Word Puzzle Challenge" },
-  { src: blitzRush, name: "Blitz Rush — Endless Arcade Runner" },
-  { src: dozy, name: "Dozy — Commute Companion" },
-  { src: erun, name: "eRun — GPS Run Tracker" },
-  { src: gymBuddies, name: "Gym Buddies — Workout Partner Finder" },
-  { src: joinUp, name: "Join Up — Group Messaging" },
-  { src: joule, name: "Joule — Media Player" },
-  { src: orienteering, name: "Orienteering — Trail Navigation" },
-  { src: paperMach, name: "Paper Mach — Notes & Docs" },
-  { src: performa, name: "Performa — Performance Analytics" },
-  { src: pixelBuddy, name: "Pixel Buddy — Coloring Book" },
-  { src: pixelQuest, name: "Pixel Quest — Voxel Adventure" },
-  { src: trink, name: "Trink — Hydration Tracker" },
-  { src: wordPlay, name: "Word Play — Word Connect Game" },
+  { src: lemonHealth, name: "Lemon Health" },
+  { src: pixelBuddy, name: "Pixel Buddy" },
+  { src: pinTraveler, name: "Pin Traveler" },
+  { src: nutcracker, name: "Nutcracker" },
+  { src: beehive, name: "Beehive" },
+  { src: braintube, name: "BrainTube" },
+  { src: photoOptimizer, name: "Photo Optimizer" },
+  { src: dozy, name: "Dozy" },
+  { src: dazzl, name: "Dazzl" },
+  { src: inspectr, name: "Inspectr" },
 ]
 
-// Repeat the full app set, then double the whole strip so translateX(-50%) loops seamlessly.
-// 15 unique icons × 2 already overfills the widest viewports — more would just bloat the DOM.
-const halfRepeats = 2
-const half: TrustedApp[] = []
-for (let i = 0; i < halfRepeats; i++) half.push(...TRUSTED_APPS)
-const sequence: TrustedApp[] = [...half, ...half]
+// The strip is an even number of copies of the set, so translateX(-50%) loops
+// seamlessly. Two copies in each half overfill the widest viewports. Only the
+// first is read out, and it is the only one shown under reduced motion.
+const COPIES = 4
+const sequence = Array.from({ length: COPIES }, (_, copy) =>
+  TRUSTED_APPS.map((app) => ({ ...app, isCopy: copy > 0 })),
+).flat()
 ---
 
-<section class="trusted-band" aria-label="Apps using Ube in production">
-  <div class="trusted-band-grid" aria-hidden="true"></div>
-  <div class="container trusted-label-row">
+<section
+  class:list={["trusted-band", { compact }]}
+  aria-label="Apps using Ube in production"
+>
+  <div class="container">
     <span class="trusted-label">Trusted in production by:</span>
   </div>
-  <div class="trusted-marquee trusted-marquee-layered">
-    <div class="trusted-track">
+  <div class="trusted-marquee">
+    <ul class="trusted-track">
       {
         sequence.map((app) => (
-          <div class="trusted-icon" title={app.name}>
-            <Image
-              src={app.src}
-              alt={app.name}
-              width={88}
-              height={88}
-              densities={[2, 3]}
-              loading="lazy"
-              draggable={false}
-            />
-          </div>
+          <li
+            class:list={["trusted-app", { "trusted-copy": app.isCopy }]}
+            aria-hidden={app.isCopy ? "true" : undefined}
+          >
+            <span class="trusted-icon">
+              <Image
+                src={app.src}
+                alt=""
+                width={iconSize}
+                height={iconSize}
+                densities={[2, 3]}
+                loading="eager"
+                fetchpriority="low"
+                draggable={false}
+              />
+            </span>
+            <span class="trusted-name">{app.name}</span>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
-  /* Lift the label row and marquee above the absolutely-positioned grid
-     backdrop (`.trusted-band-grid`). */
-  .trusted-label-row {
-    position: relative;
-    z-index: 1;
-  }
-  .trusted-marquee-layered {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Trusted-in-production marquee (expo.dev-style social proof row).
-     No top/bottom borders: the band is already set off by its lighter
-     --canvas-soft surface and the dotted-grid fade. A --hairline-soft border
-     is darker than --canvas, so against a same-tone (--canvas-soft) neighbor
-     it reads as an ugly black line — let background contrast do the work. */
+  /* No top/bottom borders: the band is already set off by its lighter
+     --canvas-soft surface. */
   .trusted-band {
+    --icon: 72px;
+    --icon-radius: 17px; /* iOS-app-icon squircle approximation */
+    --app-gap: 56px;
     position: relative;
     padding: 80px 0 104px;
     background: var(--canvas-soft);
     overflow: hidden;
     isolation: isolate;
   }
-  .trusted-band-grid {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(
-      rgba(255, 255, 255, 0.28) 1.2px,
-      transparent 1.6px
-    );
-    background-size: 22px 22px;
-    background-position: 0 0;
-    opacity: 1;
-    pointer-events: none;
-    z-index: 0;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 18%,
-      #000 82%,
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 18%,
-      #000 82%,
-      transparent 100%
-    );
-  }
   .trusted-label {
-    display: inline-block;
+    display: block;
+    margin: 0 0 40px;
     color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    margin: 0 0 44px 0;
-    padding: 8px 18px;
-    background: var(--canvas-soft);
-    border-radius: var(--r-sm, 6px);
-    position: relative;
-    z-index: 2;
-  }
-  .trusted-band :global(.container):has(> .trusted-label) {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
     text-align: center;
   }
   .trusted-marquee {
     position: relative;
     width: 100%;
     overflow: hidden;
-    /* aggressive edge fade — icons fully disappear well before the screen edge */
-    -webkit-mask-image: linear-gradient(
+    /* Apps fade out fully before the screen edge. */
+    --fade: linear-gradient(
       to right,
-      transparent 12%,
-      #000 17%,
-      #000 83%,
-      transparent 88%
+      transparent 5%,
+      #000 14%,
+      #000 86%,
+      transparent 95%
     );
-    mask-image: linear-gradient(
-      to right,
-      transparent 12%,
-      #000 17%,
-      #000 83%,
-      transparent 88%
-    );
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
   }
   .trusted-track {
     display: flex;
     align-items: center;
-    gap: 28px;
     width: max-content;
-    animation: trusted-scroll 54s linear infinite;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: trusted-scroll 120s linear infinite;
     will-change: transform;
   }
   @keyframes trusted-scroll {
@@ -185,23 +142,28 @@ const sequence: TrustedApp[] = [...half, ...half]
       transform: translateX(-50%);
     }
   }
-  .trusted-icon {
-    width: 88px;
-    height: 88px;
+  /* The space between apps is each one's own margin, not a gap, so half the
+     strip is a whole number of sets. */
+  .trusted-app {
+    display: flex;
     flex-shrink: 0;
-    border-radius: 22px; /* iOS-app-icon squircle approximation */
-    background: var(--surface-card);
-    border: 1px solid var(--hairline);
-    overflow: hidden;
+    align-items: center;
+    gap: 16px;
+    margin-right: var(--app-gap);
+  }
+  .trusted-icon {
     position: relative;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.04) inset,
-      0 8px 24px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+    width: var(--icon);
+    height: var(--icon);
+    border-radius: var(--icon-radius);
+    background: var(--surface-card);
+    overflow: hidden;
   }
   .trusted-icon img {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
   }
   .trusted-icon::after {
@@ -210,55 +172,94 @@ const sequence: TrustedApp[] = [...half, ...half]
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    box-shadow: 0 0 0 1px var(--hairline) inset;
     pointer-events: none;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
   }
+  .trusted-name {
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* The homepage's band. */
+  .compact {
+    --icon: 56px;
+    --icon-radius: 13px;
+    --app-gap: 48px;
+    padding: 40px 0 48px;
+    background: var(--canvas);
+    border-block: 1px solid var(--hairline);
+  }
+  .compact .trusted-label {
+    margin-bottom: 24px;
+  }
+  .compact .trusted-app {
+    gap: 14px;
+  }
+  .compact .trusted-name {
+    font-size: 17px;
+  }
+
   @media (max-width: 768px) {
     .trusted-band {
+      --icon: 56px;
+      --icon-radius: 13px;
+      --app-gap: 36px;
       padding: 64px 0 80px;
     }
-    .trusted-marquee {
-      -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        #000 5%,
-        #000 95%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        #000 5%,
-        #000 95%,
-        transparent 100%
-      );
+    .trusted-app,
+    .compact .trusted-app {
+      gap: 12px;
     }
-    .trusted-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
+    .trusted-name,
+    .compact .trusted-name {
+      font-size: 16px;
     }
-    .trusted-track {
-      gap: 20px;
-      animation-duration: 42s;
-    }
-    .trusted-band-grid {
-      background-size: 20px 20px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .trusted-track {
-      animation: none;
-      justify-content: center;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-  }
-  @media (max-width: 640px) {
     .trusted-label {
-      font-size: 10px;
-      padding: 6px 14px;
       margin-bottom: 28px;
+    }
+    .compact {
+      --icon: 48px;
+      --icon-radius: 11px;
+      padding: 40px 0 48px;
+    }
+    .trusted-marquee {
+      --fade: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 8%,
+        #000 92%,
+        transparent 100%
+      );
+    }
+    .trusted-track {
+      animation-duration: 100s;
+    }
+  }
+
+  /* Standing still, the strip becomes one wrapped set of the apps. */
+  @media (prefers-reduced-motion: reduce) {
+    .trusted-marquee {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .trusted-track {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px 36px;
+      width: auto;
+      animation: none;
+    }
+    .trusted-app {
+      margin-right: 0;
+    }
+    .trusted-copy {
+      display: none;
     }
   }
 </style>

@@ -533,7 +533,7 @@ export const RequestAccessModal = ({
               borderRadius: "50%",
               background: "var(--accent-tint)",
               border:
-                "var(--translucent-border-width) solid rgba(107, 63, 160, 0.4)",
+                "var(--translucent-border-width) solid color-mix(in oklab, var(--accent) 40%, transparent)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",

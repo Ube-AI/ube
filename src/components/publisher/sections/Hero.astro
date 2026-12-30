@@ -1,27 +1,18 @@
 ---
-import { Logo } from "@/lib/logo"
-import {
-  ArrowRightIcon,
-  PlantIcon,
-  SparkleIcon,
-} from "@phosphor-icons/react"
-import IntegrationsMap from "@/components/publisher/mockups/IntegrationsMap.astro"
-import { heroRightRoom } from "@/data/integrations-map"
+import { ArrowRightIcon } from "@phosphor-icons/react"
+import LoopWheel from "@/components/publisher/mockups/loop/LoopWheel.astro"
 
-const mapRightRoom = `${(heroRightRoom * 100).toFixed(2)}%`
+const audiences = ["Vibecoders", "Solo founders", "Indie studios"]
 ---
 
 <section class="publisher-hero" id="top">
-  <div class="publisher-hero-grid-bg" aria-hidden="true"></div>
   <div class="container publisher-hero-inner">
-    <div class="publisher-hero-copy fade-in">
-      <div class="eyebrow publisher-hero-eyebrow">Mobile app growth</div>
-      <h1 class="t-display-mega publisher-hero-title">
-        Everything you need
-        <br />
-        <span class="publisher-hero-title-muted">to distribute your app.</span>
+    <div class="publisher-hero-copy">
+      <div class="eyebrow">Mobile app growth</div>
+      <h1 class="publisher-hero-title">
+        Everything you need <span>to distribute your app.</span>
       </h1>
-      <p class="t-body-md body publisher-hero-body">
+      <p class="publisher-hero-body">
         All the market-leading growth tools top studios run on packaged for small teams.
         Months of complicated analytics set-up, testing, and advertising automated within an <b>agentic AI platform</b>.
       </p>
@@ -33,186 +24,89 @@ const mapRightRoom = `${(heroRightRoom * 100).toFixed(2)}%`
         <a class="btn btn-secondary" href="#loop">See how it works</a>
       </div>
       <div class="publisher-builtfor">
-        <span class="builtfor-label">Built for</span>
-        <span class="builtfor-chip">
-          <span class="builtfor-chip-mark" style="color: var(--accent)">
-            <SparkleIcon size={12} aria-hidden="true" />
-          </span>
-          Vibecoders
-        </span>
-        <span class="builtfor-chip">
-          <span class="builtfor-chip-mark" style="color: var(--success)">
-            <PlantIcon size={12} aria-hidden="true" />
-          </span>
-          Solo founders
-        </span>
-        <span class="builtfor-chip">
-          <span class="builtfor-chip-mark">
-            <Logo name="react" size={12} />
-          </span>
-          Indie studios
-        </span>
+        Built for
+        {audiences.map((audience) => <span>{audience}</span>)}
       </div>
     </div>
 
-    <div class="publisher-hero-visual fade-in">
-      <IntegrationsMap />
-    </div>
+    <LoopWheel />
   </div>
 </section>
 
 <script src="./hero.client.ts"></script>
 
-<style define:vars={{ mapRightRoom }}>
+<style>
   .publisher-hero {
-    position: relative;
-    overflow: hidden;
-    padding: 144px 0 176px;
-    border-bottom: 1px solid var(--hairline-soft);
-  }
-  .publisher-hero-grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(
-      rgba(255, 255, 255, 0.14) 1px,
-      transparent 1px
-    );
-    background-size: 32px 32px;
-    opacity: 0.55;
-    pointer-events: none;
-    mask-image: radial-gradient(
-      ellipse 80% 62% at 50% 28%,
-      #000 0%,
-      transparent 76%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 80% 62% at 50% 28%,
-      #000 0%,
-      transparent 76%
-    );
+    padding: 56px 0 88px;
+    overflow-x: clip;
   }
   .publisher-hero-inner {
-    position: relative;
-    z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: center;
-  }
-  .publisher-hero-inner > * {
-    min-width: 0;
+    gap: 48px;
   }
   .publisher-hero-copy {
-    container-type: inline-size;
-  }
-  .publisher-hero-eyebrow {
-    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
   }
   .publisher-hero-title {
-    margin: 0;
-    color: var(--ink);
-    /* Keep each phrase on its own line at every screen size. */
-    white-space: nowrap;
+    font-size: clamp(38px, 4.4vw, 58px);
+    font-weight: 400;
+    line-height: 1.06;
+    word-spacing: 0.02em;
+    text-wrap: balance;
   }
-  .publisher-hero-title-muted {
-    color: var(--muted);
+  .publisher-hero-title span {
+    display: block;
+    color: var(--body);
   }
   .publisher-hero-body {
-    margin-top: 32px;
-    max-width: 520px;
+    margin: 0;
+    max-width: 34em;
+    color: var(--body);
+    font-size: 17px;
     line-height: 1.6;
+  }
+  .publisher-hero-body b {
+    color: var(--ink);
+    font-weight: 600;
   }
   .publisher-cta-row {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 36px;
   }
-
   .publisher-builtfor {
-    display: block;
-    margin-top: 48px;
-    color: var(--body);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-  }
-  .publisher-builtfor .builtfor-label,
-  .publisher-builtfor .builtfor-chip {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    margin-right: 14px;
-    margin-block: 6px;
-    white-space: nowrap;
-    vertical-align: middle;
-  }
-  .publisher-builtfor .builtfor-label {
+    gap: 10px 20px;
     color: var(--muted);
-    font-weight: 600;
-    letter-spacing: 1.2px;
-    margin-right: 18px;
+    font-size: 14px;
   }
-  .publisher-builtfor .builtfor-chip-mark {
+  .publisher-builtfor span {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 8px;
+    color: var(--body);
+  }
+  .publisher-builtfor span::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
-  .publisher-hero-visual {
-    position: relative;
-    justify-self: center;
-    width: 100%;
-    max-width: 520px;
-    min-width: 0;
-  }
-
-  @media (min-width: 1101px) {
+  @media (max-width: 960px) {
     .publisher-hero {
-      padding: 48px 0 128px;
+      padding: 32px 0 56px;
     }
-    /* The map stands taller than the copy beside it, so on a laptop it is
-       held to the screen's height, with the legend just under the fold, and
-       on a taller screen it fills its column. The 121px is the nav (73) and
-       the padding above (48); the 0.8 is the map's width over its height
-       (520 by 650). It sits at the column's right edge, moved right by the
-       room the drawing leaves beside its rightmost circle, so that circle
-       lines up with the nav's right edge as the copy lines up with the logo. */
-    .publisher-hero-visual {
-      justify-self: end;
-      max-width: max(340px, calc((100svh - 121px) * 0.8));
-      translate: var(--mapRightRoom) 0;
-    }
-  }
-  @media (min-width: 1025px) {
-    .publisher-hero-title {
-      font-size: min(clamp(44px, 4.55vw, 58px), 9.5cqi);
-      line-height: 1.05;
-    }
-  }
-  @media (max-width: 1100px) {
     .publisher-hero-inner {
-      grid-template-columns: 1fr;
-      gap: 56px;
-    }
-  }
-  @media (max-width: 1024px) {
-    .publisher-hero {
-      padding: 104px 0 112px;
-    }
-    .publisher-hero-title {
-      /* Size both phrases to the copy column while preserving two lines;
-         9.5cqi fits "to distribute your app." at normal letter-spacing. */
-      font-size: min(52px, 9.5cqi);
-    }
-  }
-  @media (max-width: 640px) {
-    .publisher-hero {
-      padding: 80px 0 88px;
-    }
-    .publisher-hero-title {
-      font-size: min(44px, 9.5cqi);
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

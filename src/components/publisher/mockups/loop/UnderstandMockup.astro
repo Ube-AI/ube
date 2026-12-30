@@ -1,0 +1,95 @@
+---
+import { BookBookmarkIcon } from "@phosphor-icons/react"
+import mock from "./loop-mockup.module.css"
+---
+
+<div class:list={[mock["card"], "profile"]}>
+  <div class="tabs">
+    <span class="tab on">Focus builders</span>
+    <span class="tab">Study sprint students</span>
+  </div>
+  <p class:list={[mock["text"], "sentence"]}>
+    Target <mark>all genders</mark> aged <mark>25–44</mark> in{" "}
+    <mark>United States + Canada</mark>, speaking <mark>English</mark>, on{" "}
+    <mark>phone</mark>.
+  </p>
+  <div class="audience">
+    <span class={mock["label"]}>Meta Ads audience</span>
+    <b>920,000 – 1,100,000 people a month</b>
+  </div>
+</div>
+<div class:list={[mock["card"], "playbook"]}>
+  <span class="playbook-icon">
+    <BookBookmarkIcon size={20} aria-hidden="true" />
+  </span>
+  <div class="playbook-copy">
+    <p class={mock["title"]}>GTM Playbook</p>
+    <p class={mock["text"]}>Your playbook for Forest is ready to review.</p>
+  </div>
+  <span class:list={[mock["chip"], mock["success"]]}>Complete</span>
+</div>
+
+<style>
+  .profile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab {
+    padding: 7px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    color: var(--body);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tab.on {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: transparent;
+    color: var(--ink);
+  }
+  .sentence mark {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .audience {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+  }
+  .audience b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .playbook {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .playbook-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-md);
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    color: var(--accent);
+  }
+  .playbook-copy {
+    flex: 1;
+    min-width: 0;
+  }
+</style>

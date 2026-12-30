@@ -16,7 +16,7 @@
 //   * Tweaks panel is mounted by BaseLayout, gated by `import.meta.env.DEV`.
 //   * The CSS-variable defaults the tweaks panel mutates at runtime are
 //     baked into the inline `<style>` block below at build time, so prod
-//     gets the chosen accent / cardTone / accentStrategy without any JS.
+//     gets the chosen accent / cardTone without any JS.
 import { TWEAK_DEFAULTS } from "@/data/tweak-defaults"
 import { FAQ } from "@/components/sections/FAQ"
 import CrossPromo from "@/components/maintainer/sections/CrossPromo.astro"
@@ -26,7 +26,7 @@ import { HowItWorks } from "@/components/maintainer/sections/HowItWorks"
 import Benefits from "@/components/maintainer/sections/Benefits.astro"
 import Problems from "@/components/maintainer/sections/Problems.astro"
 import TrustedBy from "@/components/sections/TrustedBy.astro"
-import { CARD_TONES, getUbe } from "@/lib/palette"
+import { getAccentShades, getCardTone } from "@/lib/palette"
 import { FAQ_ITEMS } from "@/data/faq-items"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import {
@@ -52,15 +52,10 @@ const description =
 // The dev-only TweaksPanel still mutates these at runtime via
 // `document.documentElement.style.setProperty` (which wins over `:root`
 // rules), so live preview keeps working in dev.
-const ube = getUbe(TWEAK_DEFAULTS.accent)
-const accent = `oklch(${ube.L} ${ube.C} ${ube.H})`
-const accentHover = `oklch(${Math.min(0.72, ube.L + 0.1)} ${ube.C} ${ube.H})`
-const accentSoft = `oklch(${Math.max(0.18, ube.L - 0.26)} ${Math.max(0.06, ube.C - 0.08)} ${ube.H})`
-const accentTint = `oklch(${ube.L} ${ube.C} ${ube.H} / 0.14)`
-const cardTone = CARD_TONES[TWEAK_DEFAULTS.cardTone] ?? CARD_TONES["warm"]
-const cardBg = cardTone?.bg ?? "#1d1b15"
-const cardBorder = cardTone?.border ?? "#2a2720"
-const accentMode = TWEAK_DEFAULTS.accentStrategy
+const { accent, accentHover, accentSoft, accentTint } = getAccentShades(
+  TWEAK_DEFAULTS.accent,
+)
+const { bg: cardBg, border: cardBorder } = getCardTone(TWEAK_DEFAULTS.cardTone)
 
 // Build-time ISO 8601 timestamp emitted as `dateModified` on the
 // Organization and SoftwareApplication blocks below. Perplexity and Google
@@ -96,7 +91,6 @@ const jsonLd = buildJsonLdGraph([
   ogImage={new URL("/assets/social/og-image-maintainer.jpg", Astro.site).href}
   ogImageAlt="Ube - App maintenance, on autopilot."
   jsonLd={jsonLd}
-  accentMode={accentMode}
 >
   <style define:vars={{ accent, accentHover, accentSoft, accentTint, cardBg, cardBorder }}>
     /* `define:vars` attaches the camelCase tokens (--accent, --accentHover,

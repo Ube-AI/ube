@@ -24,7 +24,7 @@ const GhOpenBadge = ({
       color: color,
       fontSize: 10.5,
       fontWeight: 600,
-      fontFamily: "var(--font-mono)",
+      fontFamily: "var(--font-sans)",
       letterSpacing: 0.2,
     }}
   >
@@ -91,7 +91,6 @@ export const ReportFailureMockup = () => (
           style={{
             fontSize: 9.5,
             color: "var(--muted)",
-            textTransform: "uppercase",
             letterSpacing: 0.7,
             fontWeight: 600,
             marginBottom: 10,
@@ -151,7 +150,6 @@ export const ReportFailureMockup = () => (
             style={{
               fontSize: 9.5,
               color: "var(--muted)",
-              textTransform: "uppercase",
               letterSpacing: 0.8,
               fontWeight: 600,
             }}

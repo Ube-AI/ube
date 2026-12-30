@@ -51,7 +51,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--r-pill);
   background: transparent;
@@ -76,11 +76,9 @@
 
 .save-text {
   color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -247,12 +245,7 @@
   }
 
   .billing-option {
-    padding: 0 11px;
     font-size: 13px;
-  }
-
-  .save-text {
-    font-size: 9px;
   }
 
   .plan-card {

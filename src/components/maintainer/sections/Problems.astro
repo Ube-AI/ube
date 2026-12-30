@@ -44,7 +44,7 @@ const cards: Card[] = [
 <section class="section problems-section" id="problem">
   <div class="container">
     <div class="eyebrow problems-eyebrow">
-      THE PROBLEM
+      The problem
     </div>
     <h2 class="t-display-lg problems-headline">
       App maintenance is{" "}
@@ -90,7 +90,7 @@ const cards: Card[] = [
     max-width: 760px;
   }
   .problems-headline-accent {
-    color: var(--accent-2);
+    color: var(--accent);
   }
   /* Problems uses exactly 3 cards — going 3→2 leaves an orphan in row 2.
      Jump straight from 3 cols → 1 col so the cards stay balanced. */
@@ -110,13 +110,13 @@ const cards: Card[] = [
     width: 50px;
     height: 50px;
     border-radius: 10px;
-    background: var(--mark-tint);
-    color: var(--mark);
+    background: var(--accent-tint);
+    color: var(--accent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 22px;
-    border: var(--translucent-border-width) solid color-mix(in oklab, var(--mark) 25%, transparent);
+    border: var(--translucent-border-width) solid color-mix(in oklab, var(--accent) 25%, transparent);
   }
   .problems-card-title {
     margin-bottom: 10px;

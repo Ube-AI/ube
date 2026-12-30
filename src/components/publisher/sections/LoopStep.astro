@@ -1,0 +1,130 @@
+---
+// One step of the loop: the copy on one side and the product mockup, passed as
+// the slot, on a dark stage on the other. `flip` puts the mockup first and
+// drops the lighter band, so consecutive steps alternate.
+import type { LoopStep } from "@/data/loop-steps"
+
+export interface Props {
+  step: LoopStep
+  flip: boolean
+}
+
+const { step, flip } = Astro.props
+---
+
+<section class:list={["section-tall", "loop-step", { flip }]} id={step.id}>
+  <div class="container loop-step-inner">
+    <div class="loop-step-copy">
+      <div class="eyebrow loop-step-kicker">
+        <span class="loop-step-num">{step.num}</span>
+        {step.label}
+      </div>
+      <h2>{step.title}</h2>
+      <p>{step.body}</p>
+      <ul>
+        {step.points.map((point) => <li>{point}</li>)}
+      </ul>
+      <p class="loop-step-screens">
+        From the product: <b>{step.screens}</b>
+      </p>
+    </div>
+    <div class="loop-step-stage">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .loop-step {
+    background: var(--canvas-soft);
+  }
+  .loop-step.flip {
+    background: var(--canvas);
+  }
+  .loop-step-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 72px;
+  }
+  .flip .loop-step-copy {
+    order: 1;
+  }
+
+  .loop-step-kicker {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 14px;
+    line-height: 1;
+  }
+  .loop-step-num {
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.008em;
+    text-wrap: balance;
+  }
+  p {
+    max-width: 520px;
+    margin: 16px 0 0;
+    color: var(--body);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  li::before {
+    content: "";
+    width: 14px;
+    height: 2px;
+    margin-top: 11px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .loop-step-screens b {
+    font-weight: 500;
+  }
+
+  .loop-step-stage {
+    position: relative;
+    min-width: 0;
+    padding: 28px;
+    background: var(--deep);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+  }
+
+  @media (max-width: 1024px) {
+    .loop-step-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    .flip .loop-step-copy {
+      order: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .loop-step-stage {
+      padding: 16px;
+    }
+  }
+</style>

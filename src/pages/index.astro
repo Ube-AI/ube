@@ -5,13 +5,11 @@
 // keeps the pre-rename name on purpose; see the ADR before "finishing" it.
 // Ube Maintainer is the de-emphasised sibling and lives at /maintainer/.
 import { TWEAK_DEFAULTS } from "@/data/tweak-defaults"
-import { CARD_TONES, getUbe } from "@/lib/palette"
-import FinalCta from "@/components/publisher/sections/FinalCta.astro"
+import { getAccentShades, getCardTone } from "@/lib/palette"
 import Hero from "@/components/publisher/sections/Hero.astro"
-import Insights from "@/components/publisher/sections/Insights.astro"
+import HomeFinalCta from "@/components/publisher/sections/HomeFinalCta.astro"
 import Loop from "@/components/publisher/sections/Loop.astro"
-import Moat from "@/components/publisher/sections/Moat.astro"
-import Problems from "@/components/publisher/sections/Problems.astro"
+import LoopSteps from "@/components/publisher/sections/LoopSteps.astro"
 import Stack from "@/components/publisher/sections/Stack.astro"
 import TrustedBy from "@/components/sections/TrustedBy.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
@@ -29,14 +27,10 @@ const title = "Ube — Mobile App Growth Agent"
 const description =
   "Ube sets up analytics, attribution, dashboards, paid ads, creatives, and A/B tests so app builders learn what to improve before scaling spend."
 
-const ube = getUbe(TWEAK_DEFAULTS.accent)
-const accent = `oklch(${ube.L} ${ube.C} ${ube.H})`
-const accentHover = `oklch(${Math.min(0.72, ube.L + 0.1)} ${ube.C} ${ube.H})`
-const accentSoft = `oklch(${Math.max(0.18, ube.L - 0.26)} ${Math.max(0.06, ube.C - 0.08)} ${ube.H})`
-const accentTint = `oklch(${ube.L} ${ube.C} ${ube.H} / 0.14)`
-const cardTone = CARD_TONES[TWEAK_DEFAULTS.cardTone] ?? CARD_TONES["warm"]
-const cardBg = cardTone?.bg ?? "#1d1b15"
-const cardBorder = cardTone?.border ?? "#2a2720"
+const { accent, accentHover, accentSoft, accentTint } = getAccentShades(
+  TWEAK_DEFAULTS.accent,
+)
+const { bg: cardBg, border: cardBorder } = getCardTone(TWEAK_DEFAULTS.cardTone)
 
 const dateModified = new Date().toISOString()
 const pageUrl = new URL("/", Astro.site).href
@@ -61,7 +55,6 @@ const jsonLd = buildJsonLdGraph([
   title={title}
   description={description}
   jsonLd={jsonLd}
-  accentMode="split"
 >
   <style
     define:vars={{ accent, accentHover, accentSoft, accentTint, cardBg, cardBorder }}
@@ -78,12 +71,10 @@ const jsonLd = buildJsonLdGraph([
 
   <main class="publisher-page">
     <Hero />
-    <TrustedBy />
-    <Problems />
-    <Stack />
     <Loop />
-    <Insights />
-    <Moat />
-    <FinalCta />
+    <LoopSteps />
+    <Stack />
+    <TrustedBy compact />
+    <HomeFinalCta />
   </main>
 </BaseLayout>

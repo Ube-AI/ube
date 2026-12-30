@@ -5,9 +5,8 @@
 // glare as white boxes on the dark canvas. Each photo is multiplied onto a
 // near-neutral paper tone so the whites sit down to a soft grey and the
 // prints read as one matched pair. On hover (or keyboard focus inside the
-// card) an ube layer is screened over the shadows: an ube-and-coconut
-// duotone, the same pairing the palette is built on. At rest they stay
-// black and white.
+// card) an ube layer is screened over the shadows for a warm duotone. At rest
+// they stay black and white.
 //
 // The CPI proof is the founders' result at their previous studio, never an
 // Ube metric. The pedigree line says "Between us" because the deck doesn't
@@ -127,7 +126,7 @@ const pedigree = ["Google", "Apple", "Zynga", "Gram Games", "UC Berkeley"]
     text-wrap: balance;
   }
   .founders-title-accent {
-    color: var(--accent-2);
+    color: var(--accent);
   }
 
   .founders-grid {
@@ -171,11 +170,10 @@ const pedigree = ["Google", "Apple", "Zynga", "Gram Games", "UC Berkeley"]
     border-left: 1px solid var(--hairline-strong);
   }
   .founders-proof dt {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.88px;
-    text-transform: uppercase;
     color: var(--muted);
     line-height: 1.4;
   }
@@ -206,11 +204,10 @@ const pedigree = ["Google", "Apple", "Zynga", "Gram Games", "UC Berkeley"]
      starts or ends on a dangling "·". */
   .founders-pedigree {
     margin-top: 40px;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
     letter-spacing: 0.88px;
     line-height: 1.6;
-    text-transform: uppercase;
   }
   .founders-pedigree-label {
     margin: 0 0 10px;
@@ -312,12 +309,11 @@ const pedigree = ["Google", "Apple", "Zynga", "Gram Games", "UC Berkeley"]
   }
   .founder-role {
     margin: 6px 0 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.88px;
-    text-transform: uppercase;
-    color: var(--mark);
+    color: var(--accent);
   }
 
   .founder-link {
@@ -340,7 +336,7 @@ const pedigree = ["Google", "Apple", "Zynga", "Gram Games", "UC Berkeley"]
   }
   .founder-link:hover {
     color: var(--ink);
-    border-color: #3a3a48;
+    border-color: var(--hairline-hover);
     background: rgba(255, 255, 255, 0.02);
   }
   .founder-link :global(.founder-link-arrow) {

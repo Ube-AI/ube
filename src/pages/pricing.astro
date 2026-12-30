@@ -8,7 +8,7 @@ import { Plans } from "@/components/pricing/sections/Plans"
 import { TWEAK_DEFAULTS } from "@/data/tweak-defaults"
 import { PRICING_FAQ_ITEMS } from "@/data/pricing-faq-items"
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { CARD_TONES, getUbe } from "@/lib/palette"
+import { getAccentShades, getCardTone } from "@/lib/palette"
 import {
   buildBreadcrumbSchema,
   buildFaqPageSchema,
@@ -26,15 +26,10 @@ const title = "Ube Pricing — Solo, Team, and Enterprise Plans"
 const description =
   "Pricing for Ube, the AI growth agent for mobile apps: Solo at $150/app/mo, Team at $500/app/mo with a higher managed ad-spend ceiling, and custom Enterprise plans."
 
-const ube = getUbe(TWEAK_DEFAULTS.accent)
-const accent = `oklch(${ube.L} ${ube.C} ${ube.H})`
-const accentHover = `oklch(${Math.min(0.72, ube.L + 0.1)} ${ube.C} ${ube.H})`
-const accentSoft = `oklch(${Math.max(0.18, ube.L - 0.26)} ${Math.max(0.06, ube.C - 0.08)} ${ube.H})`
-const accentTint = `oklch(${ube.L} ${ube.C} ${ube.H} / 0.14)`
-const cardTone = CARD_TONES[TWEAK_DEFAULTS.cardTone] ?? CARD_TONES["warm"]
-const cardBg = cardTone?.bg ?? "#1d1b15"
-const cardBorder = cardTone?.border ?? "#2a2720"
-const accentMode = TWEAK_DEFAULTS.accentStrategy
+const { accent, accentHover, accentSoft, accentTint } = getAccentShades(
+  TWEAK_DEFAULTS.accent,
+)
+const { bg: cardBg, border: cardBorder } = getCardTone(TWEAK_DEFAULTS.cardTone)
 
 const dateModified = new Date().toISOString()
 const pricingUrl = new URL("/pricing/", Astro.site).href
@@ -69,7 +64,6 @@ const jsonLd = buildJsonLdGraph([
   title={title}
   description={description}
   jsonLd={jsonLd}
-  accentMode={accentMode}
 >
   <style
     define:vars={{ accent, accentHover, accentSoft, accentTint, cardBg, cardBorder }}
