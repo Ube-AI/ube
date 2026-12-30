@@ -2,6 +2,7 @@
 // The hero's drawing of the loop: the four steps around a ring, each a link to
 // its band further down. A light runs around the ring and each step brightens
 // as the light passes it.
+import WordmarkOutlines from "@/components/WordmarkOutlines.astro"
 import { loopSteps } from "@/data/loop-steps"
 
 const LAP_SECONDS = 16
@@ -58,12 +59,7 @@ const names = loopSteps.map((step) => step.label)
 
       <g class="hub" aria-hidden="true">
         <circle cx={CENTER} cy={CENTER} r="96" />
-        <text x={CENTER} y="290">
-          <tspan class="hub-bracket" dy="-1">[</tspan><tspan
-            class="hub-word"
-            dy="1">ube</tspan
-          ><tspan class="hub-bracket" dy="-1">]</tspan>
-        </text>
+        <WordmarkOutlines size={40} x={CENTER} y={278} />
         <text class="hub-caption" x={CENTER} y="320">runs the loop</text>
       </g>
 
@@ -165,17 +161,6 @@ const names = loopSteps.map((step) => step.label)
   .hub circle {
     fill: var(--deep);
     stroke: var(--hairline);
-  }
-  .hub-word {
-    fill: var(--ink);
-    font-size: 40px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-  .hub-bracket {
-    fill: var(--accent);
-    font-size: 36.7px;
-    font-weight: 400;
   }
   .hub-caption {
     fill: var(--muted);

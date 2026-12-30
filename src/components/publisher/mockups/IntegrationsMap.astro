@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro"
 import { getImage } from "astro:assets"
+import WordmarkOutlines from "@/components/WordmarkOutlines.astro"
 import {
   arrowSize,
   HUB_RADIUS,
@@ -33,13 +34,8 @@ const RING_RISE_SECONDS = 0.3 * SLOWDOWN
 const RING_FADE_SECONDS = 1.1 * SLOWDOWN
 const RING_PEAK = 0.4
 const RIDER_FADE_SECONDS = 0.15 * SLOWDOWN
-// Wordmark.astro's proportions at its default 30px: brackets 5px wide and
-// 0.88em tall, 3px clear of a word about 1.8em wide, the baseline 0.36em below
-// the centre.
+// The hub's [ube], the same size as in the nav.
 const WORD_SIZE = 30
-const WORD_HALF_WIDTH = WORD_SIZE * 0.9
-const WORD_BASELINE = 0.36
-const BRACKET_HEIGHT = 0.88
 // The size of a tool's logo inside its circle, unless its mark sets its own.
 const MARK_SIZE = 22
 // An image mark is loaded at four times the size it is drawn.
@@ -246,10 +242,6 @@ const spineNames = spines
     return `${tool} (${carries}${spine.twoWay ? ", both ways" : ""})`
   })
   .join(", ")
-const bracketBottom = toTenth((BRACKET_HEIGHT * WORD_SIZE) / 2)
-const bracketTop = -bracketBottom
-const bracketInner = WORD_HALF_WIDTH + 3
-const bracketOuter = bracketInner + 5
 ---
 
 <div
@@ -456,21 +448,7 @@ const bracketOuter = bracketInner + 5
 
     <g transform={`translate(${hub.x} ${hub.y})`}>
       <circle class="imap-hub-core" r={HUB_RADIUS} />
-      <path
-        class="imap-hub-bracket"
-        d={`M ${-bracketInner} ${bracketTop} H ${-bracketOuter} V ${bracketBottom} H ${-bracketInner}`}
-      />
-      <text
-        class="imap-hub-word"
-        y={toTenth(WORD_SIZE * WORD_BASELINE)}
-        font-size={WORD_SIZE}
-      >
-        ube
-      </text>
-      <path
-        class="imap-hub-bracket"
-        d={`M ${bracketInner} ${bracketTop} H ${bracketOuter} V ${bracketBottom} H ${bracketInner}`}
-      />
+      <WordmarkOutlines size={WORD_SIZE} x={0} y={0} />
     </g>
   </svg>
 
@@ -581,18 +559,6 @@ const bracketOuter = bracketInner + 5
     fill: var(--deep);
     stroke: var(--accent-hover);
     stroke-width: 1.5;
-  }
-  .imap-hub-word {
-    fill: var(--ink);
-    font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    text-anchor: middle;
-  }
-  .imap-hub-bracket {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.5;
   }
 
   .imap-legend {
